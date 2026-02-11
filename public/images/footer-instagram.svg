@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="50" height="50" viewBox="0 0 50 50">
+  <defs>
+    <clipPath id="clip-path">
+      <rect id="사각형_566" data-name="사각형 566" width="50" height="50" fill="none"/>
+    </clipPath>
+    <clipPath id="clip-아트보드_9">
+      <rect width="50" height="50"/>
+    </clipPath>
+  </defs>
+  <g id="아트보드_9" data-name="아트보드 – 9" clip-path="url(#clip-아트보드_9)">
+    <g id="그룹_357" data-name="그룹 357">
+      <g id="그룹_273" data-name="그룹 273" clip-path="url(#clip-path)">
+        <path id="패스_490" data-name="패스 490" d="M40,0H10A10,10,0,0,0,0,10V40A10,10,0,0,0,10,50H40A10,10,0,0,0,50,40V10A10,10,0,0,0,40,0" fill="#f4f4f4"/>
+        <path id="패스_491" data-name="패스 491" d="M54.9,30H40.1A10.1,10.1,0,0,0,30,40.1V54.9A10.1,10.1,0,0,0,40.1,65H54.9A10.1,10.1,0,0,0,65,54.9V40.1A10.1,10.1,0,0,0,54.9,30m6.879,25.158a6.706,6.706,0,0,1-6.706,6.706H39.929a6.706,6.706,0,0,1-6.706-6.706V40.016a6.706,6.706,0,0,1,6.706-6.706H55.071a6.706,6.706,0,0,1,6.706,6.706Z" transform="translate(-22.5 -22.5)" fill="#cacaca"/>
+        <path id="패스_492" data-name="패스 492" d="M72.756,64.022A9.081,9.081,0,1,0,81.837,73.1a9.081,9.081,0,0,0-9.081-9.081m0,14.968A5.887,5.887,0,1,1,78.643,73.1a5.887,5.887,0,0,1-5.887,5.887" transform="translate(-47.756 -48.017)" fill="#cacaca"/>
+        <path id="패스_493" data-name="패스 493" d="M131.19,54.178a2.116,2.116,0,1,0,2.116,2.116,2.116,2.116,0,0,0-2.116-2.116" transform="translate(-96.806 -40.634)" fill="#cacaca"/>
+      </g>
+    </g>
+  </g>
+</svg>

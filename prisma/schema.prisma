@@ -1,0 +1,98 @@
+generator client {
+  provider = "prisma-client-js"
+  previewFeatures = ["fullTextSearch", "fullTextIndex"]
+}
+
+datasource db {
+  provider     = "mysql"
+  url          = env("DATABASE_URL")
+  relationMode = "prisma"
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model campaign {
+  id         Int      @id @default(autoincrement())
+  category   Int
+  date       DateTime @db.Date
+  household  Int
+  save_into  Float    @db.Float
+  save_away  Float    @db.Float
+  money_into Int
+  money_away Int
+}
+
+/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
+model solar {
+  id           Int    @id @default(autoincrement())
+  name         String @db.VarChar(30)
+  address      String @db.VarChar(100)
+  gu           String @db.VarChar(20)
+  dong         String @db.VarChar(20)
+  type         Int
+  volume       Float  @db.Float
+  latitude     Float
+  longitude    Float
+  install_year Int
+}
+
+model apartment {
+  id          Int                @id @default(autoincrement())
+  name        String             @db.VarChar(50)
+  address     String             @db.VarChar(100)
+  gu          String             @db.VarChar(20)
+  dong        String             @db.VarChar(20)
+  use_date    Int
+  household   Int
+  contract    Int
+  meter_date  Int
+  latitude    Float
+  longitude   Float
+  consumption apt_elec_consump[]
+  
+  @@fulltext([name])
+}
+
+  
+
+model apt_elec_consump {
+  id           Int       @id @default(autoincrement())
+  apartment_id Int
+  year         Int       @db.SmallInt
+  month        Int       @db.TinyInt
+  consumption  Int
+  apartment    apartment @relation(fields: [apartment_id], references: [id])
+
+  @@index([apartment_id])
+}
+
+model region {
+  id        Int    @id @default(autoincrement())
+  name      String @db.VarChar(20)
+  type      Int
+  latitude  Float
+  longitude Float
+}
+
+model region_elec_consump {
+  id               Int    @id @default(autoincrement())
+  gu               String @db.VarChar(20)
+  dong             String @db.VarChar(20)
+  year             Int    @db.SmallInt
+  type_residential Int
+  type_industrial  Int
+  type_general     Int
+  type_other       Int
+  type_all         Int
+}
+
+model region_gas_consump {
+  id               Int    @id @default(autoincrement())
+  gu               String @db.VarChar(20)
+  dong             String @db.VarChar(20)
+  year             Int    @db.SmallInt
+  type_residential Int
+  type_industrial  Int
+  type_general     Int
+  type_other       Int
+  type_all         Int
+}
