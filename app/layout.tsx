@@ -7,8 +7,8 @@ import Footer from "@/components/Footer";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "전주시 에너지 정보 플랫폼",
-  description: "jeonju energy platform 2023",
+  title: "노원구 에너지 모니터링 시스템",
+  description: "nowon energy monitoring system",
 };
 
 export default function RootLayout({

@@ -24,10 +24,10 @@ export default function Home() {
         style={{ backgroundImage: `url('/images/bg-jeonju-hanok.jpg')` }}
       >
         <p className="text-[#ffffff99] text-[4vw] sm:text-[24px] flex-none">
-          전주시 에너지의 모든 것
+          -----
         </p>
         <p className="text-white text-[5.5vw] sm:text-[36px] font-bold flex-none">
-          전주시 에너지 정보 플랫폼
+          노원구 에너지 모니터링 시스템
         </p>
       </section>
       <div className="flex sm:gap-[48px] sm:px-[96px] sm:my-[30px] sm:min-w-[1536px]">
