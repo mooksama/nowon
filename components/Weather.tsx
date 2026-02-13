@@ -39,16 +39,32 @@ export default function Weather() {
     { category: "T1H", fcstValue: "20" },
     { category: "REH", fcstValue: "60" },
   ]);
+  const [dust, setDust] = useState([{ pm10Grade: 1, pm10Value: 10 }]);
   const [isLoading, setLoading] = useState(true);
   useEffect(() => {
     fetch(
-      `https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getUltraSrtFcst?serviceKey=${process.env.NEXT_PUBLIC_API_KEY_PUBLIC_DATA}&pageNo=1&numOfRows=1000&dataType=json&ftype="VSRT"&base_date=${YYYYMMDD}&base_time=${hour}30&nx=63&ny=89`
+      `https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getUltraSrtFcst?serviceKey=${process.env.NEXT_PUBLIC_API_KEY_PUBLIC_DATA}&pageNo=1&numOfRows=1000&dataType=json&ftype="VSRT"&base_date=${YYYYMMDD}&base_time=${hour}30&nx=61&ny=129`
     )
       .then((res) => res.json())
       .then((json) => {
         // console.log(json, YYYYMMDD, hour);
         setWeather(json.response.body.items.item);
         setLoading(false);
+      });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    fetch(
+      `https://apis.data.go.kr/B552584/ArpltnInforInqireSvc/getCtprvnRltmMesureDnsty?serviceKey=${process.env.NEXT_PUBLIC_API_KEY_PUBLIC_DATA}&returnType=json&numOfRows=100&pageNo=1&sidoName=서울&ver=1.5`
+    )
+      .then((res) => res.json())
+      .then((json) => {
+        setDust(
+          json.response.body.items.filter(
+            (item: any) => item.stationName == "노원구"
+          )
+        );
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -62,9 +78,8 @@ export default function Weather() {
   const statusTemperature = weather.filter(
     (item: any) => item.category == "T1H"
   )[0]["fcstValue"];
-  const statusHumidity = weather.filter(
-    (item: any) => item.category == "REH"
-  )[0]["fcstValue"];
+  const pm10Grade = dust[0]["pm10Grade"];
+  const pm10Value = dust[0]["pm10Value"];
 
   return (
     <div className="flex items-center gap-[5px]">
@@ -91,10 +106,33 @@ export default function Weather() {
             className="mr-[-10px]"
           />
           <div>
-            <div className="text-[14px] text-[#5e5e5e]">전라북도 전주시</div>
+            <div className="text-[14px] text-[#5e5e5e]">
+              서울특별시 노원구
+              <span className="text-[#3D62AD]"> {statusTemperature}℃</span>
+            </div>
             <div className="text-[14px] text-[#3e3e3e]">
-              <span className="text-[#D30045]">{statusTemperature}℃</span> /
-              습도 {statusHumidity}%
+              미세먼지
+              <span
+                className={
+                  pm10Grade == 1
+                    ? "text-[#0040d3]"
+                    : pm10Grade == 2
+                    ? "text-[#35b847]"
+                    : pm10Grade == 3
+                    ? "text-[#de6e00]"
+                    : "text-[#c60f14]"
+                }
+              >
+                {" "}
+                {pm10Value}㎍/㎥{" "}
+                {pm10Grade == 1
+                  ? "좋음"
+                  : pm10Grade == 2
+                  ? "보통"
+                  : pm10Grade == 3
+                  ? "나쁨"
+                  : "매우 나쁨"}
+              </span>
             </div>
           </div>
         </>
