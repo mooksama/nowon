@@ -9,90 +9,129 @@ datasource db {
   relationMode = "prisma"
 }
 
-/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
-model campaign {
-  id         Int      @id @default(autoincrement())
-  category   Int
-  date       DateTime @db.Date
-  household  Int
-  save_into  Float    @db.Float
-  save_away  Float    @db.Float
-  money_into Int
-  money_away Int
+model customers {
+  cust_no               String       @id @db.Char(10)
+  meter_no              String?      @db.VarChar(20)
+  cust_name             String?      @db.VarChar(100)
+  building_name         String?      @db.VarChar(200)
+  life_classification   String?      @db.VarChar(50)
+  site_area             String?      @db.VarChar(50)
+  total_floor_area      String?      @db.VarChar(50)
+  region                String?      @db.VarChar(100)
+  district              String?      @db.VarChar(100)
+  building_area         String?      @db.VarChar(50)
+  floor_area_ratio      String?      @db.VarChar(50)
+  structure_type        String?      @db.VarChar(100)
+  building_use          String?      @db.VarChar(200)
+  floor_count           String?      @db.VarChar(100)
+  roof_type             String?      @db.VarChar(100)
+  contract_power        String?      @db.VarChar(50)
+  max_demand_power      String?      @db.VarChar(50)
+  phone                 String?      @db.VarChar(50)
+  address               String?      @db.VarChar(200)
+  created_at            DateTime     @default(now())
+  updated_at            DateTime     @updatedAt
 }
 
-/// This model or at least one of its fields has comments in the database, and requires an additional setup for migrations: Read more: https://pris.ly/d/database-comments
-model solar {
-  id           Int    @id @default(autoincrement())
-  name         String @db.VarChar(30)
-  address      String @db.VarChar(100)
-  gu           String @db.VarChar(20)
-  dong         String @db.VarChar(20)
-  type         Int
-  volume       Float  @db.Float
-  latitude     Float
-  longitude    Float
-  install_year Int
-}
-
-model apartment {
-  id          Int                @id @default(autoincrement())
-  name        String             @db.VarChar(50)
-  address     String             @db.VarChar(100)
-  gu          String             @db.VarChar(20)
-  dong        String             @db.VarChar(20)
-  use_date    Int
-  household   Int
-  contract    Int
-  meter_date  Int
-  latitude    Float
-  longitude   Float
-  consumption apt_elec_consump[]
-  
-  @@fulltext([name])
-}
-
-  
-
-model apt_elec_consump {
-  id           Int       @id @default(autoincrement())
-  apartment_id Int
-  year         Int       @db.SmallInt
-  month        Int       @db.TinyInt
-  consumption  Int
-  apartment    apartment @relation(fields: [apartment_id], references: [id])
-
-  @@index([apartment_id])
-}
-
-model region {
-  id        Int    @id @default(autoincrement())
-  name      String @db.VarChar(20)
-  type      Int
-  latitude  Float
-  longitude Float
-}
-
-model region_elec_consump {
-  id               Int    @id @default(autoincrement())
-  gu               String @db.VarChar(20)
-  dong             String @db.VarChar(20)
-  year             Int    @db.SmallInt
-  type_residential Int
-  type_industrial  Int
-  type_general     Int
-  type_other       Int
-  type_all         Int
-}
-
-model region_gas_consump {
-  id               Int    @id @default(autoincrement())
-  gu               String @db.VarChar(20)
-  dong             String @db.VarChar(20)
-  year             Int    @db.SmallInt
-  type_residential Int
-  type_industrial  Int
-  type_general     Int
-  type_other       Int
-  type_all         Int
+model power_data {
+  id          BigInt     @id @default(autoincrement())
+  cust_no     String     @unique @db.Char(10)
+  meter_no    String?    @db.VarChar(20)
+  data_date   DateTime  
+  h00_15      Decimal?   
+  h00_30      Decimal?   
+  h00_45      Decimal?   
+  h01_00      Decimal?   
+  h01_15      Decimal?   
+  h01_30      Decimal?   
+  h01_45      Decimal?  
+  h02_00      Decimal?   
+  h02_15      Decimal?   
+  h02_30      Decimal?   
+  h02_45      Decimal?
+  h03_00      Decimal?   
+  h03_15      Decimal?   
+  h03_30      Decimal?   
+  h03_45      Decimal?
+  h04_00      Decimal?   
+  h04_15      Decimal?   
+  h04_30      Decimal?   
+  h04_45      Decimal?
+  h05_00      Decimal?   
+  h05_15      Decimal?   
+  h05_30      Decimal?   
+  h05_45      Decimal?
+  h06_00      Decimal?   
+  h06_15      Decimal?   
+  h06_30      Decimal?   
+  h06_45      Decimal?
+  h07_00      Decimal?   
+  h07_15      Decimal?   
+  h07_30      Decimal?   
+  h07_45      Decimal?
+  h08_00      Decimal?   
+  h08_15      Decimal?   
+  h08_30      Decimal?   
+  h08_45      Decimal?
+  h09_00      Decimal?   
+  h09_15      Decimal?   
+  h09_30      Decimal?   
+  h09_45      Decimal?
+  h10_00      Decimal?   
+  h10_15      Decimal?   
+  h10_30      Decimal?   
+  h10_45      Decimal?
+  h11_00      Decimal?   
+  h11_15      Decimal?   
+  h11_30      Decimal?   
+  h11_45      Decimal?
+  h12_00      Decimal?   
+  h12_15      Decimal?   
+  h12_30      Decimal?   
+  h12_45      Decimal?
+  h13_00      Decimal?   
+  h13_15      Decimal?   
+  h13_30      Decimal?   
+  h13_45      Decimal?
+  h14_00      Decimal?   
+  h14_15      Decimal?   
+  h14_30      Decimal?   
+  h14_45      Decimal?
+  h15_00      Decimal?   
+  h15_15      Decimal?   
+  h15_30      Decimal?   
+  h15_45      Decimal?
+  h16_00      Decimal?   
+  h16_15      Decimal?   
+  h16_30      Decimal?   
+  h16_45      Decimal?
+  h17_00      Decimal?   
+  h17_15      Decimal?   
+  h17_30      Decimal?   
+  h17_45      Decimal?
+  h18_00      Decimal?   
+  h18_15      Decimal?   
+  h18_30      Decimal?   
+  h18_45      Decimal?
+  h19_00      Decimal?   
+  h19_15      Decimal?   
+  h19_30      Decimal?   
+  h19_45      Decimal?
+  h20_00      Decimal?   
+  h20_15      Decimal?   
+  h20_30      Decimal?   
+  h20_45      Decimal?
+  h21_00      Decimal?   
+  h21_15      Decimal?   
+  h21_30      Decimal?   
+  h21_45      Decimal?
+  h22_00      Decimal?   
+  h22_15      Decimal?   
+  h22_30      Decimal?   
+  h22_45      Decimal?
+  h23_00      Decimal?   
+  h23_15      Decimal?   
+  h23_30      Decimal?   
+  h23_45      Decimal?
+  h24_00      Decimal? 
 }
