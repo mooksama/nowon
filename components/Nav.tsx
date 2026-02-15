@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import JeonjuLogo from "public/images/jeonju-logo.svg";
-import JeonjuLogoAlone from "public/images/jeonju-logo-alone.svg";
+import NowonLogo from "public/images/nowon-logo.svg";
 import Weather from "./Weather";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -22,7 +21,7 @@ export default function Nav() {
   return isMobile ? (
     <header className="flex sm:hidden items-center justify-between px-[5vw] h-[20vw] min-w-[100vw] bg-white fixed top-0 left-0 right-0 shadow-md z-50">
       <Link href="/" className="cursor-pointer">
-        <Image src={JeonjuLogo} alt="메인 로고" className="w-[30vw]" />
+        <Image src={NowonLogo} alt="메인 로고" className="w-[30vw]" />
       </Link>
       <div>
         <svg
@@ -51,18 +50,18 @@ export default function Nav() {
                 <Link
                   href="/"
                   className={`${
-                    pathname == "/" && "text-[#e6233a]"
-                  } border-t-[1px] border-[#e5e5e5] hover:text-[#e6233a] cursor-pointer block px-[6vw] py-[4vw]`}
+                    pathname == "/" && "text-[#3D62AD]"
+                  } border-t-[1px] border-[#e5e5e5] hover:text-[#3D62AD] cursor-pointer block px-[6vw] py-[4vw]`}
                 >
                   홈
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/region"
+                  href="/yoy"
                   className={`${
-                    pathname == "/region" && "text-[#e6233a]"
-                  } border-t-[1px] border-[#e5e5e5] hover:text-[#e6233a] cursor-pointer block px-[6vw] py-[4vw]`}
+                    pathname == "/yoy" && "text-[#3D62AD]"
+                  } border-t-[1px] border-[#e5e5e5] hover:text-[#3D62AD] cursor-pointer block px-[6vw] py-[4vw]`}
                 >
                   지역에너지
                 </Link>
@@ -71,40 +70,10 @@ export default function Nav() {
                 <Link
                   href="/place"
                   className={`${
-                    pathname == "/place" && "text-[#e6233a]"
-                  } border-t-[1px] border-[#e5e5e5] hover:text-[#e6233a] cursor-pointer block px-[6vw] py-[4vw]`}
+                    pathname == "/place" && "text-[#3D62AD]"
+                  } border-t-[1px] border-[#e5e5e5] hover:text-[#3D62AD] cursor-pointer block px-[6vw] py-[4vw]`}
                 >
                   단지분석
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/solar"
-                  className={`${
-                    pathname == "/solar" && "text-[#e6233a]"
-                  } border-t-[1px] border-[#e5e5e5] hover:text-[#e6233a] cursor-pointer block px-[6vw] py-[4vw]`}
-                >
-                  햇빛발전소
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/campaign"
-                  className={`${
-                    pathname == "/campaign" && "text-[#e6233a]"
-                  } border-t-[1px] border-[#e5e5e5] hover:text-[#e6233a] cursor-pointer block px-[6vw] py-[4vw]`}
-                >
-                  에너지 캠페인
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/info"
-                  className={`${
-                    pathname == "/info" && "text-[#e6233a]"
-                  } border-t-[1px] border-[#e5e5e5] hover:text-[#e6233a] cursor-pointer block px-[6vw] py-[4vw]`}
-                >
-                  전기요금 바로알기
                 </Link>
               </li>
             </ul>
@@ -115,7 +84,7 @@ export default function Nav() {
   ) : (
     <header className="hidden sm:flex items-center justify-between px-[96px] h-[80px] min-w-[1536px] bg-white fixed top-0 left-0 right-0 shadow-md z-50">
       <Link href="/" className="cursor-pointer">
-        <Image src={JeonjuLogo} alt="메인 로고" className="mr-[60px]" />
+        <Image src={NowonLogo} alt="메인 로고" className="mr-[60px]" />
       </Link>
       <nav>
         {" "}
@@ -127,60 +96,30 @@ export default function Nav() {
             <Link
               href="/"
               className={`${
-                pathname == "/" && "text-[#e6233a]"
-              } border-b-[3px] border-transparent py-6 px-2 hover:text-[#e6233a] cursor-pointer`}
+                pathname == "/" && "text-[#3D62AD]"
+              } border-b-[3px] border-transparent py-6 px-2 hover:text-[#3D62AD] cursor-pointer`}
             >
-              홈
+              실시간
             </Link>
           </li>
           <li>
             <Link
               href="/region"
               className={`${
-                pathname == "/region" && "text-[#e6233a]"
-              } border-b-[3px] border-transparent py-6 px-2 hover:text-[#e6233a] cursor-pointer`}
+                pathname == "/region" && "text-[#3D62AD]"
+              } border-b-[3px] border-transparent py-6 px-2 hover:text-[#3D62AD] cursor-pointer`}
             >
-              지역에너지
+              전년도 비교
             </Link>
           </li>
           <li>
             <Link
               href="/place"
               className={`${
-                pathname == "/place" && "text-[#e6233a]"
-              } border-b-[3px] border-transparent py-6 px-2 hover:text-[#e6233a] cursor-pointer`}
+                pathname == "/place" && "text-[#3D62AD]"
+              } border-b-[3px] border-transparent py-6 px-2 hover:text-[#3D62AD] cursor-pointer`}
             >
-              단지분석
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/solar"
-              className={`${
-                pathname == "/solar" && "text-[#e6233a]"
-              } border-b-[3px] border-transparent py-6 px-2 hover:text-[#e6233a] cursor-pointer`}
-            >
-              햇빛발전소
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/campaign"
-              className={`${
-                pathname == "/campaign" && "text-[#e6233a]"
-              } border-b-[3px] border-transparent py-6 px-2 hover:text-[#e6233a] cursor-pointer`}
-            >
-              에너지 캠페인
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/info"
-              className={`${
-                pathname == "/info" && "text-[#e6233a]"
-              } border-b-[3px] border-transparent py-6 px-2 hover:text-[#e6233a] cursor-pointer`}
-            >
-              전기요금 바로알기
+              시설별 정보
             </Link>
           </li>
         </ul>
