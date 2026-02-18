@@ -104,9 +104,9 @@ export default function Nav() {
           </li>
           <li>
             <Link
-              href="/region"
+              href="/yoy"
               className={`${
-                pathname == "/region" && "text-[#3D62AD]"
+                pathname == "/yoy" && "text-[#3D62AD]"
               } border-b-[3px] border-transparent py-6 px-2 hover:text-[#3D62AD] cursor-pointer`}
             >
               전년도 비교
