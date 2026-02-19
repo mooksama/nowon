@@ -24,7 +24,7 @@ export default function Home() {
           <h3 className="text-[2.5vw] sm:text-[14px] text-[#3e3e3e] m-auto text-center">
             2026. 2. 15. 18:24, 노원구 20개 시설
           </h3>
-          <div className="flex gap-[10px] justify-end">
+          <div className="flex gap-[10px] justify-end mt-[30px]">
             <div className="flex">
               <div className="px-[15px] py-[10px] border-[1px] border-[#e5e5e5] mr-[-1px] text-[#5e5e5e] text-[14px] bg-[#fafafa]">
                 정렬
