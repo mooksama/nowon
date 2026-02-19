@@ -1,3 +1,7 @@
+"use client";
+
+import { useForm } from "react-hook-form";
+
 export default function Home() {
   return (
     <main className="bg-white">
@@ -13,7 +17,56 @@ export default function Home() {
         </p>
       </section>
       <div className="flex sm:gap-[48px] sm:px-[96px] sm:my-[30px] sm:min-w-[1536px] justify-center">
-        <section className="flex-none w-[100vw] sm:w-[45vw] sm:min-w-[622px] h-auto"></section>
+        <section className="flex-none w-[100vw] sm:w-[45vw] sm:min-w-[622px] h-auto">
+          <h2 className="text-[4vw] sm:text-[24px] font-bold text-[#3e3e3e] m-auto text-center">
+            실시간 전기소비
+          </h2>
+          <h3 className="text-[2.5vw] sm:text-[14px] text-[#3e3e3e] m-auto text-center">
+            2026. 2. 15. 18:24, 노원구 20개 시설
+          </h3>
+          <div className="flex gap-[10px] justify-end">
+            <div className="flex">
+              <div className="px-[15px] py-[10px] border-[1px] border-[#e5e5e5] mr-[-1px] text-[#5e5e5e] text-[14px] bg-[#fafafa]">
+                정렬
+              </div>
+              <div className="relative">
+                <select className="pl-[15px] pr-[35px] py-[10px] border-[1px] border-[#e5e5e5] text-[#3e3e3e] text-[14px] outline outline-transparent appearance-none">
+                  <option>소비량순</option>
+                  <option>이름순</option>
+                </select>
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke-width="1.5"
+                  stroke="currentColor"
+                  className="w-[14px] h-[14px] absolute top-[15px] right-[15px]"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M19.5 8.25l-7.5 7.5-7.5-7.5"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+          <ul className="sm:my-[30px] grid grid-cols-4 gap-[15px]">
+            {[
+              1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+              20,
+            ].map((item) => (
+              <li className="p-[15px] bg-[#3D62AD] rounded-lg text-white">
+                <div className="text-right text-sm">분류</div>
+                <div className="font-bold text-lg">수락행복발전소</div>
+                <div className="text-2xl">
+                  {item}
+                  <span className="text-sm"> ㎾h</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </main>
   );
