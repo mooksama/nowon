@@ -40,7 +40,7 @@ export default function Home() {
                   viewBox="0 0 24 24"
                   stroke-width="1.5"
                   stroke="currentColor"
-                  className="w-[14px] h-[14px] absolute top-[15px] right-[15px]"
+                  className="w-[3.5vw] h-[3.5vw] top-[3vw] right-[3vw] sm:w-[14px] sm:h-[14px] absolute sm:top-[15px] sm:right-[15px]"
                 >
                   <path
                     stroke-linecap="round"
@@ -65,7 +65,7 @@ export default function Home() {
                   viewBox="0 0 24 24"
                   stroke-width="1.5"
                   stroke="currentColor"
-                  className="w-[14px] h-[14px] absolute top-[15px] right-[15px]"
+                  className="w-[3.5vw] h-[3.5vw] top-[3vw] right-[3vw] sm:w-[14px] sm:h-[14px] absolute sm:top-[15px] sm:right-[15px]"
                 >
                   <path
                     stroke-linecap="round"
