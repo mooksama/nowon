@@ -16,21 +16,21 @@ export default function Home() {
           노원구 에너지 모니터링 시스템
         </p>
       </section>
-      <div className="flex sm:gap-[48px] sm:px-[96px] sm:my-[30px] sm:min-w-[1536px] justify-center">
+      <div className="flex sm:gap-[48px] my-[4.5vw] sm:px-[96px] sm:my-[30px] sm:min-w-[1536px] justify-center">
         <section className="flex-none w-[100vw] sm:w-[45vw] sm:min-w-[622px] h-auto">
-          <h2 className="text-[4vw] sm:text-[24px] font-bold text-[#3e3e3e] m-auto text-center">
+          <h2 className="text-[4.5vw] sm:text-[24px] font-bold text-[#3e3e3e] m-auto text-center">
             실시간 전기소비
           </h2>
-          <h3 className="text-[2.5vw] sm:text-[14px] text-[#3e3e3e] m-auto text-center">
+          <h3 className="text-[3.25vw] sm:text-[14px] text-[#3e3e3e] m-auto text-center">
             2026. 2. 15. 18:24, 노원구 20개 시설
           </h3>
-          <div className="flex gap-[10px] justify-end mt-[30px]">
+          <div className="flex gap-[10px] justify-end sm:mt-[30px] px-[5vw] sm:px-[0] sm:mb-0 mt-[4vw] mb-[4vw]">
             <div className="flex">
-              <div className="px-[15px] py-[10px] border-[1px] border-[#e5e5e5] mr-[-1px] text-[#5e5e5e] text-[14px] bg-[#fafafa]">
+              <div className="px-[2.5vw] py-[2vw] text-[3vw] sm:px-[15px] sm:py-[10px] border-[1px] border-[#e5e5e5] mr-[-1px] text-[#5e5e5e] sm:text-[14px] bg-[#fafafa]">
                 정렬
               </div>
               <div className="relative">
-                <select className="pl-[15px] pr-[35px] py-[10px] border-[1px] border-[#e5e5e5] text-[#3e3e3e] text-[14px] outline outline-transparent appearance-none">
+                <select className="pl-[2.5vw] pr-[8.75vw] py-[2vw] text-[3vw] sm:pl-[15px] sm:pr-[35px] sm:py-[10px] border-[1px] border-[#e5e5e5] text-[#3e3e3e] sm:text-[14px] outline outline-transparent appearance-none">
                   <option>소비량순</option>
                   <option>이름순</option>
                 </select>
@@ -51,17 +51,19 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <ul className="sm:my-[30px] grid grid-cols-4 gap-[15px]">
+          <ul className="sm:my-[30px] grid sm:grid-cols-4 grid-cols-2 sm:gap-[15px] gap-[3vw] sm:px-0 px-[5vw]">
             {[
               1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
               20,
             ].map((item) => (
-              <li className="p-[15px] bg-[#3D62AD] rounded-lg text-white">
-                <div className="text-right text-sm">분류</div>
-                <div className="font-bold text-lg">수락행복발전소</div>
-                <div className="text-2xl">
+              <li className="p-[3vw] sm:p-[15px] bg-[#3D62AD] rounded-lg text-white">
+                <div className="text-right text-[3vw] sm:text-sm">분류</div>
+                <div className="font-bold text-[4vw] sm:text-lg">
+                  수락행복발전소
+                </div>
+                <div className="text-[5.5vw] sm:text-2xl">
                   {item}
-                  <span className="text-sm"> ㎾h</span>
+                  <span className="text-[3vw] sm:text-sm"> ㎾h</span>
                 </div>
               </li>
             ))}
