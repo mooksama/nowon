@@ -118,16 +118,15 @@ export default function Place() {
   }, [data]);
 
   return (
-    <main className="flex px-[6vw] my-[4vw] sm:gap-[48px] sm:px-[96px] sm:my-[30px] mt-[27.5vw] sm:mt-[110px]">
-      {!isMobile && <Rank />}
+    <main className="flex px-[6vw] my-[4vw] sm:gap-[48px] sm:px-[96px] sm:my-[30px] mt-[27.5vw] sm:mt-[110px] justify-center">
       <section className="flex-none w-[100%] sm:w-[45vw] h-auto sm:min-w-[622px]">
         <article>
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-[3vw] sm:mb-[12px]">
             <h2 className="text-[4.5vw] sm:text-[20px] font-bold text-[#3e3e3e]">
-              전주시 공동주택 정보
+              노원구 시설별 정보
             </h2>
             <h5 className="text-[3.5vw] sm:text-[16px] text-[#5e5e5e]">
-              2022년 기준, 단위 : ㎿h
+              2026년 기준, 단위 : ㎿h
             </h5>
           </div>
           {!isMobile && <hr />}
@@ -141,16 +140,19 @@ export default function Place() {
                 <div className="flex gap-[2.5vw] sm:gap-[10px]">
                   <div className="flex">
                     <div className="px-[3vw] py-[2.5vw] text-[3.25vw] sm:px-[15px] sm:py-[10px] sm:text-[14px] border-[1px] border-[#e5e5e5] mr-[-1px] text-[#5e5e5e] bg-[#fafafa]">
-                      구/군
+                      분류
                     </div>
                     <div className="relative">
                       <select
-                        {...register("gu")}
+                        {...register("type")}
                         className="pl-[3.5vw] pr-[8.75vw] py-[2.5vw] text-[3.5vw] sm:pl-[15px] sm:pr-[35px] sm:py-[10px] sm:text-[14px] border-[1px] border-[#e5e5e5] text-[#3e3e3e] outline outline-transparent appearance-none cursor-pointer bg-white"
                       >
                         <option value={0}>전체</option>
-                        <option value={"덕진구"}>덕진구</option>
-                        <option value={"완산구"}>완산구</option>
+                        <option value={"미정"}>미정</option>
+                        <option value={"미정"}>미정</option>
+                        <option value={"미정"}>미정</option>
+                        <option value={"미정"}>미정</option>
+                        <option value={"미정"}>미정</option>
                       </select>
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -170,20 +172,19 @@ export default function Place() {
                   </div>
                   <div className="flex">
                     <div className="px-[3vw] py-[2.5vw] text-[3.25vw] sm:px-[15px] sm:py-[10px] sm:text-[14px] border-[1px] border-[#e5e5e5] mr-[-1px] text-[#5e5e5e] bg-[#fafafa]">
-                      동/면
+                      동
                     </div>
                     <div className="relative">
                       <select
                         {...register("dong")}
                         className="pl-[3.5vw] pr-[8.75vw] py-[2.5vw] text-[3.5vw] sm:pl-[15px] sm:pr-[35px] sm:py-[10px] sm:text-[14px] border-[1px] border-[#e5e5e5] text-[#3e3e3e] outline outline-transparent appearance-none cursor-pointer bg-white"
-                        value={dongSelected}
                       >
                         <option value={0}>전체</option>
-                        {dongListFiltered?.map((item) => (
-                          <option key={item.dong} value={item.dong}>
-                            {item.dong}
-                          </option>
-                        ))}
+                        <option value={"공릉동"}>공릉동</option>
+                        <option value={"상계동"}>상계동</option>
+                        <option value={"월계동"}>월계동</option>
+                        <option value={"중계동"}>중계동</option>
+                        <option value={"하계동"}>하계동</option>
                       </select>
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -191,7 +192,7 @@ export default function Place() {
                         viewBox="0 0 24 24"
                         strokeWidth="1.5"
                         stroke="currentColor"
-                        className="w-[3.5vw] h-[3.5vw] top-[3.75vw] right-[3.75vw] sm:w-[14px] sm:h-[14px] sm:top-[15px] sm:right-[15px] absolute pointer-events-none"
+                        className="w-[14px] h-[14px] absolute top-[15px] right-[15px] pointer-events-none"
                       >
                         <path
                           strokeLinecap="round"
@@ -231,11 +232,9 @@ export default function Place() {
               </div>
             </form>
           </div>
-          <div className="grid grid-cols-[60%_20%_20%] sm:grid-cols-[46%_18%_18%_18%] text-center px-[3.75vw] py-[2.5vw] text-[3.25vw] sm:px-[15px] sm:py-[10px] sm:text-[14px] text-[#5e5e5e] bg-[#fafafa] border-[1px] border-[#e5e5e5]">
-            <span className="text-left">단지명</span>
-            {!isMobile && <span>계약방식</span>}
-            <span>세대수</span>
-            <span>사용승인</span>
+          <div className="grid grid-cols-[50%_50%] text-center px-[3.75vw] py-[2.5vw] text-[3.25vw] sm:px-[15px] sm:py-[10px] sm:text-[14px] text-[#5e5e5e] bg-[#fafafa] border-[1px] border-[#e5e5e5]">
+            <span className="text-left">시설명</span>
+            <span className="text-left">주소</span>
           </div>
           <ul
             className="box-border mb-[12vw] min-h-[55vw] max-h-[55.1vw] sm:mb-[60px] sm:min-h-[223px] sm:max-h-[224px] overflow-x-hidden overflow-y-scroll"
@@ -306,7 +305,7 @@ export default function Place() {
             <h2 className="text-[4.5vw] sm:text-[20px] font-bold text-[#3e3e3e]">
               {data?.targeting.name
                 ? `${data?.targeting.name} 상세 정보`
-                : "전주시 공동주택 상세 정보"}
+                : "노원구 시설 상세 정보"}
             </h2>
           </div>
           <KakaoMap
@@ -323,16 +322,30 @@ export default function Place() {
           <table className="w-[100%] border-r-[1px] border-t-[1px] border-[#d8d8d8] text-center text-[15px] mb-[50px]">
             <tbody>
               <tr>
-                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[200px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
-                  공동주택명
+                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[100px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
+                  건물명
+                </th>
+                <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
+                  {data?.targeting.name}
+                </td>
+                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[100px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
+                  시설명
                 </th>
                 <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
                   {data?.targeting.name}
                 </td>
               </tr>
               <tr>
-                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[200px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
-                  주소
+                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[100px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
+                  분류
+                </th>
+                <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
+                  {isMobile
+                    ? data?.targeting.address.slice(8)
+                    : data?.targeting.address}
+                </td>
+                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[100px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
+                  생애분류
                 </th>
                 <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
                   {isMobile
@@ -341,8 +354,15 @@ export default function Place() {
                 </td>
               </tr>
               <tr>
-                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[200px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
-                  사용승인
+                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[100px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
+                  대지면적
+                </th>
+                <td className="p-[8px] pl-[15px] pt-[10px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
+                  {data ? String(data.targeting.use_date).slice(0, 4) : "-"}년{" "}
+                  {data ? String(data.targeting.use_date).slice(4, 6) : "-"}월
+                </td>
+                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[100px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
+                  연면적
                 </th>
                 <td className="p-[8px] pl-[15px] pt-[10px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
                   {data ? String(data.targeting.use_date).slice(0, 4) : "-"}년{" "}
@@ -350,35 +370,45 @@ export default function Place() {
                 </td>
               </tr>
               <tr>
-                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[200px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
-                  세대수
+                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[100px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
+                  건축면적
+                </th>
+                <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
+                  {data?.targeting.household.toLocaleString("ko-kr")}
+                </td>
+                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[100px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
+                  용적률면적
                 </th>
                 <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
                   {data?.targeting.household.toLocaleString("ko-kr")}
                 </td>
               </tr>
               <tr>
-                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[200px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
-                  한전계약
+                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[100px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
+                  구조
+                </th>
+                <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
+                  {data?.targeting.contract == 1 ? "종합계약" : "단일계약"}
+                </td>
+                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[100px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
+                  용도
                 </th>
                 <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
                   {data?.targeting.contract == 1 ? "종합계약" : "단일계약"}
                 </td>
               </tr>
               <tr>
-                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[200px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
-                  검침일
+                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[100px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
+                  층수
                 </th>
                 <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
                   매월 {data?.targeting.meter_date}일
                 </td>
-              </tr>
-              <tr>
-                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[200px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
-                  예상캐시백
+                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[100px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
+                  지붕
                 </th>
                 <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
-                  {calculateCashback(targetSavedConsumption)}원
+                  매월 {data?.targeting.meter_date}일
                 </td>
               </tr>
             </tbody>
@@ -407,7 +437,6 @@ export default function Place() {
           />
         </ChartArticle>
       </section>
-      {!isMobile && <RightView />}
     </main>
   );
 }

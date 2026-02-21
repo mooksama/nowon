@@ -6,7 +6,7 @@ export default function Home() {
   return (
     <main className="bg-white">
       <section
-        className="bg-slate-300 h-[30vw] sm:h-[250px] flex bg-center flex-col justify-center items-center w-[100vw] mt-[20vw] sm:min-w-[1536px] sm:mt-[80px] bg"
+        className="bg-slate-300 h-[30vw] sm:h-[250px] flex bg-center flex-col justify-center items-center w-[100vw] mt-[20vw] sm:min-w-[1536px] sm:mt-[80px]"
         style={{
           backgroundImage: `url('/images/nowon-bg.png')`,
           backgroundPositionY: `-310px`,

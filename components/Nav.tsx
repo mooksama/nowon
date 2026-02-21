@@ -63,7 +63,7 @@ export default function Nav() {
                     pathname == "/yoy" && "text-[#3D62AD]"
                   } border-t-[1px] border-[#e5e5e5] hover:text-[#3D62AD] cursor-pointer block px-[6vw] py-[4vw]`}
                 >
-                  지역에너지
+                  전년도 비교
                 </Link>
               </li>
               <li>
@@ -73,7 +73,7 @@ export default function Nav() {
                     pathname == "/place" && "text-[#3D62AD]"
                   } border-t-[1px] border-[#e5e5e5] hover:text-[#3D62AD] cursor-pointer block px-[6vw] py-[4vw]`}
                 >
-                  단지분석
+                  시설별 정보
                 </Link>
               </li>
             </ul>
