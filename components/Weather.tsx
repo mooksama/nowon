@@ -120,7 +120,9 @@ export default function Weather() {
                     ? "text-[#35b847]"
                     : pm10Grade == 3
                     ? "text-[#de6e00]"
-                    : "text-[#c60f14]"
+                    : pm10Grade == 4
+                    ? "text-[#c60f14]"
+                    : "text-[#5e5e5e]"
                 }
               >
                 {" "}
@@ -131,7 +133,9 @@ export default function Weather() {
                   ? "보통"
                   : pm10Grade == 3
                   ? "나쁨"
-                  : "매우 나쁨"}
+                  : pm10Grade == 4
+                  ? "매우 나쁨"
+                  : "-"}
               </span>
             </div>
           </div>
