@@ -14,6 +14,7 @@ model customers {
   meter_no              String?      @db.VarChar(20)
   cust_name             String?      @db.VarChar(100)
   building_name         String?      @db.VarChar(200)
+  type                  String?      @db.VarChar(30)
   life_classification   String?      @db.VarChar(50)
   site_area             String?      @db.VarChar(50)
   total_floor_area      String?      @db.VarChar(50)
