@@ -38,13 +38,13 @@ export default function Home() {
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
                   viewBox="0 0 24 24"
-                  stroke-width="1.5"
+                  strokeWidth="1.5"
                   stroke="currentColor"
                   className="w-[3.5vw] h-[3.5vw] top-[3vw] right-[3vw] sm:w-[14px] sm:h-[14px] absolute sm:top-[15px] sm:right-[15px]"
                 >
                   <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                     d="M19.5 8.25l-7.5 7.5-7.5-7.5"
                   />
                 </svg>
@@ -56,7 +56,10 @@ export default function Home() {
               1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
               20,
             ].map((item) => (
-              <li className="p-[3vw] sm:p-[15px] bg-[#3D62AD] rounded-lg text-white">
+              <li
+                key={item}
+                className="p-[3vw] sm:p-[15px] bg-[#3D62AD] rounded-lg text-white"
+              >
                 <div className="text-right text-[3vw] sm:text-sm">분류</div>
                 <div className="font-bold text-[4vw] sm:text-lg">
                   수락행복발전소
