@@ -32,13 +32,15 @@ model customers {
   address               String?      @db.VarChar(200)
   created_at            DateTime     @default(now())
   updated_at            DateTime     @updatedAt
+  power_data            power_data[]
 }
 
 model power_data {
   id          BigInt     @id @default(autoincrement())
-  cust_no     String     @unique @db.Char(10)
+  cust_no     String     @db.Char(10)
   meter_no    String?    @db.VarChar(20)
-  data_date   DateTime  
+  data_date   DateTime
+  customer    customers @relation(fields: [cust_no], references: [cust_no])
   h00_15      Decimal?   
   h00_30      Decimal?   
   h00_45      Decimal?   
@@ -134,5 +136,9 @@ model power_data {
   h23_15      Decimal?   
   h23_30      Decimal?   
   h23_45      Decimal?
-  h24_00      Decimal? 
+  h24_00      Decimal?
+  
+  @@unique([cust_no, data_date])
+  @@index([data_date])
+  @@index([cust_no, data_date])
 }
