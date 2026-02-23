@@ -1,8 +1,12 @@
 "use client";
 
 import { useForm } from "react-hook-form";
+import { fetcher } from "@/libs/client/utils";
+import useSWR from "swr";
+import { Latest, LatestResponse } from "@/types/index";
 
 export default function Home() {
+  const { data, isLoading } = useSWR<LatestResponse>(`/api`, fetcher);
   return (
     <main className="bg-white">
       <section
@@ -22,7 +26,7 @@ export default function Home() {
             실시간 전기소비
           </h2>
           <h3 className="text-[3.25vw] sm:text-[14px] text-[#3e3e3e] m-auto text-center">
-            2026. 2. 15. 18:24, 노원구 20개 시설
+            {new Date(data?.date).toLocaleDateString("ko-KR")} 노원구 20개 시설
           </h3>
           <div className="flex gap-[10px] justify-end sm:mt-[30px] px-[5vw] sm:px-[0] sm:mb-0 mt-[4vw] mb-[4vw]">
             <div className="flex">
@@ -51,21 +55,20 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <ul className="sm:my-[30px] grid sm:grid-cols-4 grid-cols-2 sm:gap-[15px] gap-[3vw] sm:px-0 px-[5vw]">
-            {[
-              1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
-              20,
-            ].map((item) => (
+          <ul className="sm:my-[30px] grid sm:grid-cols-3 grid-cols-2 sm:gap-[15px] gap-[3vw] sm:px-0 px-[5vw]">
+            {data?.data.map((item: Latest, index: number) => (
               <li
-                key={item}
+                key={index}
                 className="p-[3vw] sm:p-[15px] bg-[#3D62AD] rounded-lg text-white"
               >
-                <div className="text-right text-[3vw] sm:text-sm">분류</div>
+                <div className="text-right text-[3vw] sm:text-sm">
+                  {item.type}
+                </div>
                 <div className="font-bold text-[4vw] sm:text-lg">
-                  수락행복발전소
+                  {item.cust_name}
                 </div>
                 <div className="text-[5.5vw] sm:text-2xl">
-                  {item}
+                  {item.daily_sum}
                   <span className="text-[3vw] sm:text-sm"> ㎾h</span>
                 </div>
               </li>

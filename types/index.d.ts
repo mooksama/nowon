@@ -6,6 +6,19 @@ declare global {
   }
 }
 
+interface LatestResponse {
+  date: string;
+  count: number;
+  data: Latest[];
+}
+
+interface Latest {
+  cust_no: string;
+  cust_name: string;
+  type: string;
+  daily_sum: string;
+}
+
 interface Apartment {
   id: number;
   name: string;
