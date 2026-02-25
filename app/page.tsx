@@ -4,16 +4,24 @@ import { useForm } from "react-hook-form";
 import { fetcher } from "@/libs/client/utils";
 import useSWR from "swr";
 import { Latest, LatestResponse } from "@/types/index";
+import { useState } from "react";
 
 export default function Home() {
-  const { data, isLoading } = useSWR<LatestResponse>(`/api`, fetcher);
+  const [type, setType] = useState("desc");
+  const { register, handleSubmit } = useForm();
+  const onChange = (value: { type: string }) => {
+    setType(value.type);
+  };
   const getTextColor = (index: number) =>
     index <= 2
       ? "text-[#FF9B9B]"
       : index <= 5
       ? "text-[#FFC99A]"
       : "text-white";
-
+  const { data, isLoading } = useSWR<LatestResponse>(
+    `/api?type=${type}`,
+    fetcher
+  );
   return (
     <main className="bg-white">
       <section
@@ -40,31 +48,38 @@ export default function Home() {
                 }개 시설`}
           </h3>
           <div className="flex gap-[10px] justify-end sm:mt-[30px] px-[5vw] sm:px-[0] sm:mb-0 mt-[4vw] mb-[4vw]">
-            <div className="flex">
-              <div className="px-[2.5vw] py-[2vw] text-[3vw] sm:px-[15px] sm:py-[10px] border-[1px] border-[#e5e5e5] mr-[-1px] text-[#5e5e5e] sm:text-[14px] bg-[#fafafa]">
-                정렬
-              </div>
-              <div className="relative">
-                <select className="pl-[2.5vw] pr-[8.75vw] py-[2vw] text-[3vw] sm:pl-[15px] sm:pr-[35px] sm:py-[10px] border-[1px] border-[#e5e5e5] text-[#3e3e3e] sm:text-[14px] outline outline-transparent appearance-none">
-                  <option>소비량순</option>
-                  <option>이름순</option>
-                </select>
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth="1.5"
-                  stroke="currentColor"
-                  className="w-[3.5vw] h-[3.5vw] top-[3vw] right-[3vw] sm:w-[14px] sm:h-[14px] absolute sm:top-[15px] sm:right-[15px]"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M19.5 8.25l-7.5 7.5-7.5-7.5"
-                  />
-                </svg>
-              </div>
-            </div>
+            <form onChange={handleSubmit(onChange)}>
+              <fieldset disabled={isLoading ? true : false}>
+                <div className="flex">
+                  <div className="px-[2.5vw] py-[2vw] text-[3vw] sm:px-[15px] sm:py-[10px] border-[1px] border-[#e5e5e5] mr-[-1px] text-[#5e5e5e] sm:text-[14px] bg-[#fafafa]">
+                    정렬
+                  </div>
+                  <div className="relative">
+                    <select
+                      {...register("type")}
+                      className="pl-[2.5vw] pr-[8.75vw] py-[2vw] text-[3vw] sm:pl-[15px] sm:pr-[35px] sm:py-[10px] border-[1px] border-[#e5e5e5] text-[#3e3e3e] sm:text-[14px] outline outline-transparent appearance-none"
+                    >
+                      <option value="desc">소비량순</option>
+                      <option value="name">이름순</option>
+                    </select>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      strokeWidth="1.5"
+                      stroke="currentColor"
+                      className="w-[3.5vw] h-[3.5vw] top-[3vw] right-[3vw] sm:w-[14px] sm:h-[14px] absolute sm:top-[15px] sm:right-[15px]"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M19.5 8.25l-7.5 7.5-7.5-7.5"
+                      />
+                    </svg>
+                  </div>
+                </div>
+              </fieldset>
+            </form>
           </div>
           <ul className="sm:my-[30px] grid sm:grid-cols-3 grid-cols-2 sm:gap-[15px] gap-[3vw] sm:px-0 px-[5vw]">
             {data?.data.map((item: Latest, index: number) => (
@@ -79,9 +94,9 @@ export default function Home() {
                   {item.cust_name}
                 </div>
                 <div
-                  className={`text-[5.5vw] sm:text-2xl font-bold ${getTextColor(
-                    index
-                  )}`}
+                  className={`text-[5.5vw] sm:text-2xl font-bold ${
+                    type === "name" ? "text-white" : getTextColor(index)
+                  }`}
                 >
                   {item.daily_sum}
                   <span className="text-[3vw] sm:text-sm"> ㎾h</span>

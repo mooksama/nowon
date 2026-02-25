@@ -4,6 +4,15 @@ import { NextRequest, NextResponse } from "next/server";
 export async function GET(request: NextRequest) {
   const url = new URL(request.url);
   const searchParams = new URLSearchParams(url.search);
+  const type = searchParams.get("type");
+
+  let orderClause = "ORDER BY daily_sum DESC";
+
+  if (type === "name") {
+    orderClause = "ORDER BY c.cust_name ASC";
+  } else {
+    orderClause = "ORDER BY daily_sum DESC";
+  }
 
   const latest = await prisma.power_data.findFirst({
     orderBy: {
@@ -55,7 +64,7 @@ export async function GET(request: NextRequest) {
     JOIN customers c 
       ON p.cust_no = c.cust_no
     WHERE p.data_date = ?
-    ORDER BY daily_sum DESC
+    ${orderClause}
   `,
     latest.data_date
   );
