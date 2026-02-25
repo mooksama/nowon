@@ -7,6 +7,13 @@ import { Latest, LatestResponse } from "@/types/index";
 
 export default function Home() {
   const { data, isLoading } = useSWR<LatestResponse>(`/api`, fetcher);
+  const getTextColor = (index: number) =>
+    index <= 2
+      ? "text-[#FF9B9B]"
+      : index <= 5
+      ? "text-[#FFC99A]"
+      : "text-white";
+
   return (
     <main className="bg-white">
       <section
@@ -26,7 +33,11 @@ export default function Home() {
             실시간 전기소비
           </h2>
           <h3 className="text-[3.25vw] sm:text-[14px] text-[#3e3e3e] m-auto text-center">
-            {new Date(data?.date).toLocaleDateString("ko-KR")} 노원구 20개 시설
+            {isLoading
+              ? null
+              : `${new Date(data?.date).toLocaleDateString("ko-KR")} 노원구 ${
+                  data?.count
+                }개 시설`}
           </h3>
           <div className="flex gap-[10px] justify-end sm:mt-[30px] px-[5vw] sm:px-[0] sm:mb-0 mt-[4vw] mb-[4vw]">
             <div className="flex">
@@ -67,7 +78,11 @@ export default function Home() {
                 <div className="font-bold text-[4vw] sm:text-lg">
                   {item.cust_name}
                 </div>
-                <div className="text-[5.5vw] sm:text-2xl">
+                <div
+                  className={`text-[5.5vw] sm:text-2xl font-bold ${getTextColor(
+                    index
+                  )}`}
+                >
                   {item.daily_sum}
                   <span className="text-[3vw] sm:text-sm"> ㎾h</span>
                 </div>
