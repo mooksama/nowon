@@ -19,6 +19,20 @@ interface Latest {
   daily_sum: string;
 }
 
+interface YoyResponse {
+  date: string;
+  count: number;
+  data: Yoy[];
+}
+
+interface Yoy {
+  cust_no: string;
+  cust_name: string;
+  lastYear: string;
+  thisYear: string;
+  diff: string;
+}
+
 interface Apartment {
   id: number;
   name: string;

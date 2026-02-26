@@ -2,6 +2,12 @@ import { KWH_TO_TC02, TREE_ABSORPTION_TO_KGC02 } from "@/constants";
 
 export const fetcher = (url: string) => fetch(url).then((r) => r.json());
 
+export const formatNumber = (num: string) =>
+  Number(num).toLocaleString("ko-KR", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  });
+
 export const adjustDigitElec = (value: number) => {
   if (value == 0) {
     return "-";
