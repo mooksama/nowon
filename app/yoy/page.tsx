@@ -47,13 +47,13 @@ export default function Yoy() {
           노원구 에너지 모니터링 시스템
         </p>
       </section>
-      <div className="flex sm:gap-[48px] my-[4.5vw] sm:px-[96px] sm:my-[30px] sm:min-w-[1536px] justify-center">
+      <div className="flex sm:gap-[48px] my-[4.5vw] sm:px-[96px] sm:my-[30px] sm:min-w-[1536px] justify-center min-h-[100vh]">
         <section className="flex-none w-[100vw] sm:w-[45vw] sm:min-w-[622px] h-auto">
           <h2 className="text-[4.5vw] sm:text-[24px] font-bold text-[#3e3e3e] m-auto text-center">
             전년도 월 전기소비량 비교
           </h2>
           <h3 className="text-[3.25vw] sm:text-[14px] text-[#3e3e3e] m-auto text-center">
-            {isLoading ? null : `${data?.date}, 노원구 ${data?.count}개 시설`}
+            {isLoading ? "　" : `${data?.date}, 노원구 ${data?.count}개 시설`}
           </h3>
           <div className="flex gap-[10px] justify-end sm:mt-[30px] px-[5vw] sm:px-[0] sm:mb-0 mt-[4vw] mb-[4vw]">
             <form onChange={handleSubmit(onChange)}>
