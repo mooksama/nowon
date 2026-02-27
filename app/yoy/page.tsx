@@ -31,8 +31,16 @@ export default function Yoy() {
   const [animated, setAnimated] = useState(false);
 
   useEffect(() => {
-    setAnimated(true);
-  }, []);
+    if (!data) return;
+
+    setAnimated(false);
+
+    const id = requestAnimationFrame(() => {
+      setAnimated(true);
+    });
+
+    return () => cancelAnimationFrame(id);
+  }, [data]);
 
   return (
     <main className="bg-white">
