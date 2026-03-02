@@ -5,8 +5,8 @@ import ChartArticle from "@/components/ChartArticle";
 import { KakaoMap } from "@/components/KakaoMap";
 import { useIsMobile } from "@/libs/client/useIsMobile";
 import { fetcher, formatKoreanUnit } from "@/libs/client/utils";
-import { ApartmentResponse } from "@/types";
-import { Place } from "@/types/index";
+import { PlaceResponse } from "@/types";
+import { Place, PlaceSearched } from "@/types/index";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useSearchParams } from "next/navigation";
@@ -28,7 +28,7 @@ export default function Place() {
     setGridItemId(value);
   };
 
-  const { data, isLoading } = useSWR<ApartmentResponse>(
+  const { data, isLoading } = useSWR<PlaceResponse>(
     `/place/api?type=${type}&dong=${dong}&keyword=${debouncedKeyword}&target=${gridItemId}`,
     fetcher
   );
@@ -60,8 +60,9 @@ export default function Place() {
   }, [keyword]);
 
   useEffect(() => {
-    if (searchParams.get("target") == null) return;
-    setGridItemId(searchParams.get("target"));
+    const target = searchParams.get("target");
+    if (!target) return;
+    setGridItemId(target);
   }, [searchParams]);
 
   return (
@@ -189,7 +190,7 @@ export default function Place() {
             className="box-border mb-[12vw] min-h-[55vw] max-h-[55.1vw] sm:mb-[60px] sm:min-h-[223px] sm:max-h-[224px] overflow-x-hidden overflow-y-scroll"
             ref={gridBodyRef}
           >
-            {data?.list.map((place: Place, index: number) => (
+            {data?.list.map((place: PlaceSearched, index: number) => (
               <li
                 key={place.cust_no}
                 ref={(ref) => (gridItemRef.current[index] = ref!)}
@@ -475,7 +476,7 @@ export default function Place() {
                   용적률면적
                 </th>
                 <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] w-[35%] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
-                  {data?.target.targeting.total_area_ratio}
+                  {data?.target.targeting.floor_area_ratio}
                 </td>
               </tr>
               <tr>
@@ -527,7 +528,8 @@ export default function Place() {
                 ? Object.entries(data.target.targeting.power_data[0])
                     .filter(([key]) => key.startsWith("d"))
                     .map(([, value]) => value.slice(0, 10))
-                : []
+                    .join(", ")
+                : ""
             }
             isMobile={isMobile}
           />
@@ -538,8 +540,12 @@ export default function Place() {
           isMultiChart={false}
         >
           <BarChart__Monthly
-            seriesLastYear={data?.target.yoy.map((d) => d.lastYear)}
-            seriesThisYear={data?.target.yoy.map((d) => d.thisYear)}
+            seriesLastYear={
+              data?.target.yoy.map((d) => Number(d.lastYear)) ?? []
+            }
+            seriesThisYear={
+              data?.target.yoy.map((d) => Number(d.thisYear)) ?? []
+            }
             isMobile={isMobile}
           />
         </ChartArticle>

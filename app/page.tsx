@@ -3,14 +3,14 @@
 import { useForm } from "react-hook-form";
 import { fetcher } from "@/libs/client/utils";
 import useSWR from "swr";
-import { Latest, LatestResponse } from "@/types/index";
+import { Latest, LatestFormValue, LatestResponse } from "@/types/index";
 import { useState } from "react";
 import Link from "@/node_modules/next/link";
 
 export default function Home() {
   const [type, setType] = useState("desc");
-  const { register, handleSubmit } = useForm();
-  const onChange = (value: { type: string }) => {
+  const { register, handleSubmit } = useForm<LatestFormValue>();
+  const onChange = (value: LatestFormValue) => {
     setType(value.type);
   };
   const getTextColor = (index: number) =>
@@ -42,9 +42,9 @@ export default function Home() {
             전기소비 현황
           </h2>
           <h3 className="text-[3.25vw] sm:text-[14px] text-[#3e3e3e] m-auto text-center">
-            {isLoading
+            {isLoading || !data?.date
               ? "　"
-              : `${new Date(data?.date).toLocaleDateString("ko-KR")} 노원구 ${
+              : `${new Date(data.date).toLocaleDateString("ko-KR")} 노원구 ${
                   data?.count
                 }개 시설`}
           </h3>

@@ -1,17 +1,15 @@
 "use client"; // if you use app dir, don't forget this line
 
-import { fetcher } from "@/libs/client/utils";
-import {
-  ChartProps,
-  LineChart__placeSummerWinterProps,
-  SolarChartResponse,
-} from "@/types";
+import { BarChart__DailyProps, BarChart__MonthlyProps } from "@/types/index";
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
-import useSWR from "swr";
+
 const ApexChart = dynamic(() => import("react-apexcharts"), { ssr: false });
 
-export function BarChart__Daily({ seriesDaily, date, isMobile }) {
+export function BarChart__Daily({
+  seriesDaily,
+  date,
+  isMobile,
+}: BarChart__DailyProps) {
   const categories = Array.from({ length: 96 }, (_, i) => {
     const hour = String(Math.floor(i / 4)).padStart(2, "0");
     const minute = String((i % 4) * 15).padStart(2, "0");
@@ -93,7 +91,7 @@ export function BarChart__Daily({ seriesDaily, date, isMobile }) {
       shared: true,
       intersect: false,
       x: {
-        formatter: (val: number) => val,
+        formatter: (val: string | number) => `${val}`,
       },
       y: {
         formatter: (data: number) => data.toLocaleString("ko-kr"),
@@ -121,7 +119,7 @@ export function BarChart__Monthly({
   seriesLastYear,
   seriesThisYear,
   isMobile,
-}) {
+}: BarChart__MonthlyProps) {
   const option = {
     chart: {
       fontFamily: "__Inter_e66fe9",

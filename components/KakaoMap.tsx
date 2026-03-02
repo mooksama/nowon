@@ -1,6 +1,5 @@
 "use client";
 
-import { Solar } from "@/types";
 import { useEffect, useState } from "react";
 
 export function KakaoMap({ data, pinType, init, targetId }: any) {

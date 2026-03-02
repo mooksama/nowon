@@ -1,5 +1,4 @@
 import prisma from "@/libs/server/prisma";
-import { Place, PlaceSearched } from "@/types/index";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(request: NextRequest) {
@@ -40,9 +39,9 @@ export async function GET(request: NextRequest) {
     },
   });
 
-  const listSearched = list.map((place: Place) => {
+  const listSearched = list.map((place) => {
     const count = filteredKeyword.filter((item) =>
-      place.cust_name.includes(item)
+      place.cust_name?.includes(item)
     ).length;
     return {
       cust_no: place.cust_no,
@@ -52,9 +51,7 @@ export async function GET(request: NextRequest) {
     };
   });
 
-  const listSorted = listSearched.sort(
-    (a: PlaceSearched, b: PlaceSearched) => b.count - a.count
-  );
+  const listSorted = listSearched.sort((a, b) => b.count - a.count);
 
   const latest = await prisma.power_data.findFirst({
     orderBy: {
@@ -64,6 +61,10 @@ export async function GET(request: NextRequest) {
       data_date: true,
     },
   });
+
+  if (!latest) {
+    return NextResponse.json({ message: "데이터 없음", status: 404 });
+  }
 
   const targeting = await prisma.customers.findUnique({
     where: {

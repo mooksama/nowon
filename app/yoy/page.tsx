@@ -4,14 +4,14 @@ import { fetcher, formatNumber } from "@/libs/client/utils";
 import useSWR from "swr";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { Yoy, YoyResponse } from "@/types/index";
+import { Yoy, YoyFormValue, YoyResponse } from "@/types/index";
 import Link from "@/node_modules/next/link";
 
 export default function Yoy() {
   const [month, setMonth] = useState(1);
   const [type, setType] = useState("desc");
-  const { register, handleSubmit } = useForm();
-  const onChange = (value: { month: number; type: string }) => {
+  const { register, handleSubmit } = useForm<YoyFormValue>();
+  const onChange = (value: YoyFormValue) => {
     setMonth(value.month);
     setType(value.type);
   };

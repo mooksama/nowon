@@ -1,3 +1,4 @@
+import { Stringifier } from "@/node_modules/postcss/lib/postcss";
 import React from "react";
 
 declare global {
@@ -19,6 +20,10 @@ interface Latest {
   daily_sum: string;
 }
 
+interface LatestFormValue {
+  type: string;
+}
+
 interface YoyResponse {
   date: string;
   count: number;
@@ -31,6 +36,11 @@ interface Yoy {
   lastYear: string;
   thisYear: string;
   diff: string;
+}
+
+interface YoyFormValue {
+  month: number;
+  type: string;
 }
 
 interface Place {
@@ -68,7 +78,40 @@ interface Place {
 
 interface PlaceSearched {
   cust_no: string;
-  name: string;
+  cust_name: string;
   address: string;
   count: number;
+}
+
+interface PlaceResponse {
+  list: PlaceSearched[];
+  target: {
+    targeting: Place;
+    yoy: [
+      {
+        month: number;
+        lastYear: string;
+        thisYear: string;
+      }
+    ];
+  };
+}
+
+interface BarChart__DailyProps {
+  seriesDaily: number[];
+  date: string;
+  isMobile: boolean;
+}
+
+interface BarChart__MonthlyProps {
+  seriesLastYear: number[];
+  seriesThisYear: number[];
+  isMobile: boolean;
+}
+
+interface ChartArticleProps {
+  title: string;
+  auxInfo: string;
+  children: React.ReactNode;
+  isMultiChart: boolean;
 }

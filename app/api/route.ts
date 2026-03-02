@@ -1,4 +1,5 @@
 import prisma from "@/libs/server/prisma";
+import { Latest } from "@/types/index";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(request: NextRequest) {
@@ -27,7 +28,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json([]);
   }
 
-  const result = await prisma.$queryRawUnsafe(
+  const result = (await prisma.$queryRawUnsafe(
     `
     SELECT 
       p.cust_no,
@@ -67,7 +68,7 @@ export async function GET(request: NextRequest) {
     ${orderClause}
   `,
     latest.data_date
-  );
+  )) as Latest[];
 
   return NextResponse.json({
     date: latest.data_date,

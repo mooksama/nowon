@@ -1,4 +1,5 @@
 import prisma from "@/libs/server/prisma";
+import { Yoy } from "@/types/index";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(req: NextRequest) {
@@ -18,7 +19,7 @@ export async function GET(req: NextRequest) {
     orderClause = "ORDER BY diff DESC";
   }
 
-  const result = await prisma.$queryRawUnsafe(`
+  const result = (await prisma.$queryRawUnsafe(`
     SELECT
       t.cust_no,
       t.cust_name,
@@ -112,7 +113,7 @@ export async function GET(req: NextRequest) {
       ) t
       ${orderClause}
       LIMIT 20
-  `);
+  `)) as Yoy[];
 
   return NextResponse.json({
     date: `${lastYear}년 vs ${year}년 ${month}월`,
