@@ -1,16 +1,12 @@
 "use client";
 
-import {
-  BarChart__placeConsumption,
-  LineChart__placeSummerWinter,
-} from "@/components/Chart";
+import { BarChart__Daily, BarChart__Monthly } from "@/components/Chart";
 import ChartArticle from "@/components/ChartArticle";
 import { KakaoMap } from "@/components/KakaoMap";
-import Rank from "@/components/Rank";
-import RightView from "@/components/RightView";
 import { useIsMobile } from "@/libs/client/useIsMobile";
-import { calculateCashback, fetcher } from "@/libs/client/utils";
+import { fetcher, formatKoreanUnit } from "@/libs/client/utils";
 import { ApartmentResponse } from "@/types";
+import { Place } from "@/types/index";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import useSWR from "swr";
@@ -18,33 +14,25 @@ import useSWR from "swr";
 export default function Place() {
   const isMobile = useIsMobile();
   const { register, handleSubmit } = useForm();
-  const [gu, setGu] = useState(0);
+  const [type, setType] = useState(0);
   const [dong, setDong] = useState(0);
-  const [dongSelected, setDongSelected] = useState();
-  const [dongListFiltered, setDongListFiltered] = useState<any[]>();
   const [keyword, setKeyword] = useState("");
   const [debouncedKeyword, setDebouncedKeyword] = useState("");
 
   const gridBodyRef = useRef<HTMLUListElement>(null);
   const gridItemRef = useRef<HTMLLIElement[]>([]);
 
-  const [gridItemId, setGridItemId] = useState<number>(1);
-  const getGridItemId = (value: number) => {
+  const [gridItemId, setGridItemId] = useState<string>("0135132461");
+  const getGridItemId = (value: string) => {
     setGridItemId(value);
   };
   const { data, isLoading } = useSWR<ApartmentResponse>(
-    `/place/api?gu=${gu}&dong=${dong}&keyword=${debouncedKeyword}&target=${gridItemId}`,
+    `/place/api?type=${type}&dong=${dong}&keyword=${debouncedKeyword}&target=${gridItemId}`,
     fetcher
   );
   const onChange = (value: any) => {
-    setGu(value.gu);
+    setType(value.type);
     setDong(value.dong);
-    setDongSelected(value.dong);
-    if (value.gu == 0) {
-      setDong(0);
-    } else if (value.gu != gu) {
-      setDong(0);
-    }
   };
   const keywordInputRef = useRef<HTMLInputElement>(null);
   const handleInputSubmit = (e: React.SyntheticEvent) => {
@@ -56,49 +44,6 @@ export default function Place() {
     } = e;
     setKeyword(value);
   }
-  const targetConsumption2021 = data
-    ? data.targeting.consumption
-        .filter((item) => item.year == 2021)
-        .map((item) => item.consumption)
-    : [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-  const targetConsumption2022 = data
-    ? data.targeting.consumption
-        .filter((item) => item.year == 2022)
-        .map((item) => item.consumption)
-    : [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-  const targetConsumptionSummer = data
-    ? data.targeting.consumption
-        .filter((item) => item.month == 6 || item.month == 7 || item.month == 8)
-        .map((item) => item.consumption)
-    : [0, 0];
-  const targetConsumptionWinter = data
-    ? data.targeting.consumption
-        .filter(
-          (item) => item.month == 12 || item.month == 1 || item.month == 2
-        )
-        .map((item) => item.consumption)
-    : [0, 0];
-  const targetConsumptionCashbackPeriod2021 = data
-    ? data.targeting.consumption.reduce((prev, cur) => {
-        if (cur.year == 2021 && cur.month > 6 && cur.month < 12) {
-          return (prev += cur.consumption);
-        } else {
-          return (prev += 0);
-        }
-      }, 0)
-    : 0;
-  const targetConsumptionCashbackPeriod2022 = data
-    ? data.targeting.consumption.reduce((prev, cur) => {
-        if (cur.year == 2022 && cur.month > 6 && cur.month < 12) {
-          return (prev += cur.consumption);
-        } else {
-          return (prev += 0);
-        }
-      }, 0)
-    : 0;
-  const targetSavedConsumption = data
-    ? targetConsumptionCashbackPeriod2021 - targetConsumptionCashbackPeriod2022
-    : 0;
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -108,14 +53,6 @@ export default function Place() {
       clearTimeout(timer);
     };
   }, [keyword]);
-
-  useEffect(() => {
-    const dongFilterResult = data?.dongList.filter(
-      (item) => String(item.gu) == String(gu)
-    );
-    setDongListFiltered(dongFilterResult);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data]);
 
   return (
     <main className="flex px-[6vw] my-[4vw] sm:gap-[48px] sm:px-[96px] sm:my-[30px] mt-[27.5vw] sm:mt-[110px] justify-center">
@@ -148,11 +85,13 @@ export default function Place() {
                         className="pl-[3.5vw] pr-[8.75vw] py-[2.5vw] text-[3.5vw] sm:pl-[15px] sm:pr-[35px] sm:py-[10px] sm:text-[14px] border-[1px] border-[#e5e5e5] text-[#3e3e3e] outline outline-transparent appearance-none cursor-pointer bg-white"
                       >
                         <option value={0}>전체</option>
-                        <option value={"미정"}>미정</option>
-                        <option value={"미정"}>미정</option>
-                        <option value={"미정"}>미정</option>
-                        <option value={"미정"}>미정</option>
-                        <option value={"미정"}>미정</option>
+                        <option value={"문화집회"}>문화집회</option>
+                        <option value={"주민센터"}>주민센터</option>
+                        <option value={"보건소"}>보건소</option>
+                        <option value={"커뮤니티"}>커뮤니티</option>
+                        <option value={"노유자"}>노유자</option>
+                        <option value={"카페"}>카페</option>
+                        <option value={"체육"}>체육</option>
                       </select>
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -240,16 +179,16 @@ export default function Place() {
             className="box-border mb-[12vw] min-h-[55vw] max-h-[55.1vw] sm:mb-[60px] sm:min-h-[223px] sm:max-h-[224px] overflow-x-hidden overflow-y-scroll"
             ref={gridBodyRef}
           >
-            {data?.searchedApartmentSorted.map((apartment, index) => (
+            {data?.list.map((place: Place, index: number) => (
               <li
-                key={apartment.id}
+                key={place.cust_no}
                 ref={(ref) => (gridItemRef.current[index] = ref!)}
                 className={`box-border border-b-[1px] border-[#e5e5e5] ${
-                  apartment.id == gridItemId ? `bg-[#e6233a10]` : null
+                  place.cust_no == gridItemId ? `bg-[#3D62AD10]` : null
                 } cursor-pointer`}
                 onClick={() => {
-                  getGridItemId(apartment.id);
-                  if (apartment.id == gridItemId) return;
+                  getGridItemId(place.cust_no);
+                  if (place.cust_no == gridItemId) return;
                   gridBodyRef.current?.scroll({
                     top:
                       gridItemRef.current[index].getBoundingClientRect()
@@ -265,35 +204,16 @@ export default function Place() {
                   });
                 }}
               >
-                <div className="grid grid-cols-[60%_20%_20%] sm:grid-cols-[46%_18%_18%_18%] text-center pl-[3.75vw] py-[3.75vw] sm:pl-[15px] sm:py-[15px] text-[#3e3e3e] items-center">
-                  <div className="flex flex-col">
-                    <span className="text-left text-[3.75vw] sm:text-[16px]">
-                      {isMobile ? apartment.name.slice(0, 12) : apartment.name}
-                      {isMobile && apartment.name.length > 12 ? "..." : null}
-                    </span>
-                    <span className="text-left text-[3.25vw] sm:text-[13px] text-[#7e7e7e]">
-                      {isMobile
-                        ? apartment.address.slice(8, 24)
-                        : apartment.address}
-                      {isMobile && apartment.name.length > 15 ? "..." : null}
-                    </span>
-                  </div>
-                  {!isMobile && (
-                    <span className="text-[3.75vw] sm:text-[16px]">
-                      {apartment.contract == 1 ? "종합" : "단일"}
-                    </span>
-                  )}
-                  <span className="text-[3.75vw] sm:text-[16px]">
-                    {apartment.household.toLocaleString("ko-kr")}
+                <div className="grid grid-cols-[50%_50%] text-center pl-[3.75vw] py-[3.75vw] sm:pl-[15px] sm:py-[15px] text-[#3e3e3e] items-center">
+                  <span className="text-left text-[3.75vw] sm:text-[16px]">
+                    {isMobile ? place.cust_name.slice(0, 12) : place.cust_name}
+                    {isMobile && place.cust_name.length > 12 ? "..." : null}
                   </span>
-                  <span className="text-[3.75vw] sm:text-[16px]">
+                  <span className="text-left text-[3.75vw] sm:text-[16px]">
                     {isMobile
-                      ? `${String(apartment.use_date).slice(0, 4)}.${String(
-                          apartment.use_date
-                        ).slice(4, 6)}`
-                      : `${String(apartment.use_date).slice(0, 4)}년 ${String(
-                          apartment.use_date
-                        ).slice(4, 6)}월`}
+                      ? place.address
+                      : `서울특별시 노원구 ${place.address}`}
+                    {isMobile && place.cust_name.length > 15 ? "..." : null}
                   </span>
                 </div>
               </li>
@@ -303,129 +223,317 @@ export default function Place() {
         <article>
           <div className="flex items-end justify-between mb-[4.5vw] sm:mb-[20px]">
             <h2 className="text-[4.5vw] sm:text-[20px] font-bold text-[#3e3e3e]">
-              {data?.targeting.name
-                ? `${data?.targeting.name} 상세 정보`
+              {data?.target.targeting.cust_name
+                ? `${data?.target.targeting.cust_name} 상세 정보`
                 : "노원구 시설 상세 정보"}
             </h2>
           </div>
           <KakaoMap
-            data={data}
+            data={data?.target.targeting}
             pinType="place"
             init={{
               height: "250px",
               pinWidth: 70,
               level: 4,
-              latitude: 35.8746536,
-              longitude: 127.084017,
+              latitude: 37.63896,
+              longitude: 127.0663,
             }}
           />
+          <div className="grid sm:grid-cols-7 grid-cols-3 gap-y-[2vw] sm:gap-y-0 my-[4.5vw] sm:my-[20px]">
+            <div className="flex flex-col justify-center items-center text-center gap-[3px] text-[#3e3e3e]">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth="1.5"
+                stroke="currentColor"
+                className="w-[25px]"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"
+                />
+              </svg>
+              <span className="text-[3.5vw] sm:text-[14px]">계약전력</span>
+              <span className="text-[3.5vw] sm:text-[14px] text-[#3D62AD] font-bold">
+                {data?.target.targeting.contract_power == null
+                  ? "-"
+                  : data.target.targeting.contract_power}
+                ㎸
+              </span>
+            </div>
+            <div className="flex flex-col justify-center items-center text-center gap-[3px] text-[#3e3e3e]">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth="1.5"
+                stroke="currentColor"
+                className="w-[25px]"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"
+                />
+              </svg>
+              <span className="text-[3.5vw] sm:text-[14px]">최대수요</span>
+              <span className="text-[3.5vw] sm:text-[14px] text-[#3D62AD] font-bold">
+                {data?.target.targeting.max_demand_power == null
+                  ? "-"
+                  : data.target.targeting.max_demand_power}
+                ㎸
+              </span>
+            </div>
+            <div className="flex flex-col justify-center items-center text-center gap-[3px] text-[#3e3e3e]">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                className="w-[25px]"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"
+                />
+              </svg>
+
+              <span className="text-[3.5vw] sm:text-[14px]">태양광</span>
+              <span className="text-[3.5vw] sm:text-[14px] text-[#3D62AD] font-bold">
+                {data?.target.targeting.solar_capa == null
+                  ? "-"
+                  : data.target.targeting.solar_capa}
+                ㎸
+              </span>
+            </div>
+            <div className="flex flex-col justify-center items-center text-center gap-[3px] text-[#3e3e3e]">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                className="w-[25px]"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"
+                />
+              </svg>
+
+              <span className="text-[3.5vw] sm:text-[14px]">여름최고</span>
+              <span className="text-[3.5vw] sm:text-[14px] text-[#3D62AD] font-bold">
+                월{" "}
+                {data?.target.targeting.max_summer == null
+                  ? "-"
+                  : formatKoreanUnit(data.target.targeting.max_summer)}
+                ㎾h
+              </span>
+            </div>
+            <div className="flex flex-col justify-center items-center text-center gap-[3px] text-[#3e3e3e]">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                className="w-[25px]"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"
+                />
+              </svg>
+
+              <span className="text-[3.5vw] sm:text-[14px]">겨울최고</span>
+              <span className="text-[3.5vw] sm:text-[14px] text-[#3D62AD] font-bold">
+                월{" "}
+                {data?.target.targeting.max_winter == null
+                  ? "-"
+                  : formatKoreanUnit(data.target.targeting.max_winter)}
+                ㎾h
+              </span>
+            </div>
+            <div className="flex flex-col justify-center items-center text-center gap-[3px] text-[#3e3e3e]">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                className="w-[25px]"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"
+                />
+              </svg>
+
+              <span className="text-[3.5vw] sm:text-[14px]">월평균요금</span>
+              <span className="text-[3.5vw] sm:text-[14px] text-[#3D62AD] font-bold">
+                {data?.target.targeting.pay_month_avg == null
+                  ? "-"
+                  : formatKoreanUnit(data.target.targeting.pay_month_avg)}
+                원
+              </span>
+            </div>
+            <div className="flex flex-col justify-center items-center text-center gap-[3px] text-[#3e3e3e]">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="1.5"
+                stroke="currentColor"
+                className="w-[25px]"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"
+                />
+              </svg>
+
+              <span className="text-[3.5vw] sm:text-[14px]">연절감목표</span>
+              <span className="text-[3.5vw] sm:text-[14px] text-[#3D62AD] font-bold">
+                {data?.target.targeting.pay_month_save == null
+                  ? "-"
+                  : formatKoreanUnit(data.target.targeting.pay_month_save)}
+                원
+              </span>
+            </div>
+          </div>
+
           <table className="w-[100%] border-r-[1px] border-t-[1px] border-[#d8d8d8] text-center text-[15px] mb-[50px]">
             <tbody>
               <tr>
-                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[100px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
+                <th className="p-[2vw] pt-[2.5vw] sm:p-[8px] sm:pt-[10px] w-[15%] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
                   건물명
                 </th>
-                <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
-                  {data?.targeting.name}
+                <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] w-[35%] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
+                  {data?.target.targeting.cust_name}
                 </td>
-                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[100px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
+                <th className="p-[2vw] pt-[2.5vw] sm:p-[8px] sm:pt-[10px] w-[15%] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
                   시설명
                 </th>
-                <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
-                  {data?.targeting.name}
+                <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] w-[35%] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
+                  {data?.target.targeting.building_name}
                 </td>
               </tr>
               <tr>
-                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[100px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
+                <th className="p-[2vw] pt-[2.5vw] sm:p-[8px] sm:pt-[10px] w-[15%] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
                   분류
                 </th>
-                <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
-                  {isMobile
-                    ? data?.targeting.address.slice(8)
-                    : data?.targeting.address}
+                <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] w-[35%] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
+                  {data?.target.targeting.type}
                 </td>
-                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[100px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
+                <th className="p-[2vw] pt-[2.5vw] sm:p-[8px] sm:pt-[10px] w-[15%] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
                   생애분류
                 </th>
-                <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
-                  {isMobile
-                    ? data?.targeting.address.slice(8)
-                    : data?.targeting.address}
+                <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] w-[35%] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
+                  {data?.target.targeting.life_classification}
                 </td>
               </tr>
               <tr>
-                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[100px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
+                <th className="p-[2vw] pt-[2.5vw] sm:p-[8px] sm:pt-[10px] w-[15%] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
                   대지면적
                 </th>
                 <td className="p-[8px] pl-[15px] pt-[10px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
-                  {data ? String(data.targeting.use_date).slice(0, 4) : "-"}년{" "}
-                  {data ? String(data.targeting.use_date).slice(4, 6) : "-"}월
+                  {data?.target.targeting.site_area}
                 </td>
-                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[100px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
+                <th className="p-[2vw] pt-[2.5vw] sm:p-[8px] sm:pt-[10px] w-[15%] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
                   연면적
                 </th>
                 <td className="p-[8px] pl-[15px] pt-[10px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
-                  {data ? String(data.targeting.use_date).slice(0, 4) : "-"}년{" "}
-                  {data ? String(data.targeting.use_date).slice(4, 6) : "-"}월
+                  {data?.target.targeting.total_floor_area}
                 </td>
               </tr>
               <tr>
-                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[100px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
+                <th className="p-[2vw] pt-[2.5vw] sm:p-[8px] sm:pt-[10px] w-[15%] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
                   건축면적
                 </th>
-                <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
-                  {data?.targeting.household.toLocaleString("ko-kr")}
+                <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] w-[35%] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
+                  {data?.target.targeting.building_area}
                 </td>
-                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[100px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
+                <th className="p-[2vw] pt-[2.5vw] sm:p-[8px] sm:pt-[10px] w-[15%] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
                   용적률면적
                 </th>
-                <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
-                  {data?.targeting.household.toLocaleString("ko-kr")}
+                <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] w-[35%] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
+                  {data?.target.targeting.total_area_ratio}
                 </td>
               </tr>
               <tr>
-                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[100px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
+                <th className="p-[2vw] pt-[2.5vw] sm:p-[8px] sm:pt-[10px] w-[15%] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
                   구조
                 </th>
-                <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
-                  {data?.targeting.contract == 1 ? "종합계약" : "단일계약"}
+                <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] w-[35%] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
+                  {data?.target.targeting.structure_type}
                 </td>
-                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[100px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
+                <th className="p-[2vw] pt-[2.5vw] sm:p-[8px] sm:pt-[10px] w-[15%] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
                   용도
                 </th>
-                <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
-                  {data?.targeting.contract == 1 ? "종합계약" : "단일계약"}
+                <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] w-[35%] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
+                  {data?.target.targeting.building_use}
                 </td>
               </tr>
               <tr>
-                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[100px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
+                <th className="p-[2vw] pt-[2.5vw] sm:p-[8px] sm:pt-[10px] w-[15%] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
                   층수
                 </th>
-                <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
-                  매월 {data?.targeting.meter_date}일
+                <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] w-[35%] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
+                  {data?.target.targeting.floor_count}
                 </td>
-                <th className="p-[2vw] pt-[2.5vw] w-[30vw] sm:p-[8px] sm:pt-[10px] sm:w-[100px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
+                <th className="p-[2vw] pt-[2.5vw] sm:p-[8px] sm:pt-[10px] w-[15%] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
                   지붕
                 </th>
-                <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
-                  매월 {data?.targeting.meter_date}일
+                <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] w-[35%] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
+                  {data?.target.targeting.roof_type}
                 </td>
               </tr>
             </tbody>
           </table>
         </article>
         <ChartArticle
-          title="월별 전력소비량 비교"
+          title="전력소비 현황"
           auxInfo="단위 : ㎾h"
           isMultiChart={false}
         >
-          <BarChart__placeConsumption
-            series2021={targetConsumption2021}
-            series2022={targetConsumption2022}
+          <BarChart__Daily
+            seriesDaily={
+              data?.target?.targeting?.power_data?.[0]
+                ? Object.entries(data.target.targeting.power_data[0])
+                    .filter(([key]) => key.startsWith("h"))
+                    .map(([, value]) => (value == null ? 0 : Number(value)))
+                : []
+            }
+            date={
+              data?.target?.targeting?.power_data?.[0]
+                ? Object.entries(data.target.targeting.power_data[0])
+                    .filter(([key]) => key.startsWith("d"))
+                    .map(([, value]) => value.slice(0, 10))
+                : []
+            }
             isMobile={isMobile}
           />
         </ChartArticle>
         <ChartArticle
+          title="월별 전력소비량 비교"
+          auxInfo="단위 : ㎾h"
+          isMultiChart={false}
+        >
+          <BarChart__Monthly
+            seriesLastYear={data?.target.yoy.map((d) => d.lastYear)}
+            seriesThisYear={data?.target.yoy.map((d) => d.thisYear)}
+            isMobile={isMobile}
+          />
+        </ChartArticle>
+        {/* <ChartArticle
           title="여름겨울 전력소비 추이"
           auxInfo="단위 : ㎾h"
           isMultiChart={false}
@@ -435,7 +543,7 @@ export default function Place() {
             seriesWinter={targetConsumptionWinter}
             isMobile={isMobile}
           />
-        </ChartArticle>
+        </ChartArticle> */}
       </section>
     </main>
   );

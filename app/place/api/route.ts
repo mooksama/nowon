@@ -1,5 +1,5 @@
 import prisma from "@/libs/server/prisma";
-import { Place, PlaceSearched, Yoy } from "@/types/index";
+import { Place, PlaceSearched } from "@/types/index";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(request: NextRequest) {
@@ -45,8 +45,8 @@ export async function GET(request: NextRequest) {
       place.cust_name.includes(item)
     ).length;
     return {
-      id: place.cust_no,
-      name: place.cust_name,
+      cust_no: place.cust_no,
+      cust_name: place.cust_name,
       address: place.address,
       count: count,
     };

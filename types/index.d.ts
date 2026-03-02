@@ -40,10 +40,10 @@ interface Place {
   building_name: string;
   type: string;
   dong: string;
-  life_classification  : string;
+  life_classification: string;
   site_area: string;
   total_floor_area: string;
-  region: string; 
+  region: string;
   building_area: string;
   floor_area_ratio: string;
   structure_type: string;
@@ -56,18 +56,18 @@ interface Place {
   max_winter: number;
   pay_month_avg: number;
   pay_month_save: number;
-  solar_capa: number;   
+  solar_capa: number;
   phone: string;
   address: string;
   latitude: number;
   longitude: number;
-  created_at            DateTime     @default(now())
-  updated_at            DateTime     @updatedAt
-  power_data   power_data[]
+  created_at: string;
+  updated_at: string;
+  power_data: object[];
 }
 
 interface PlaceSearched {
-  id: string;
+  cust_no: string;
   name: string;
   address: string;
   count: number;
