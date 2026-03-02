@@ -147,11 +147,11 @@ export default function Yoy() {
               return (
                 <li
                   key={index}
-                  className="sm:px-0 px-[5vw] py-[20px] text-[#3e3e3e] border-b-[1px] flex justify-between items-center"
+                  className="sm:px-0 px-[5vw] py-[20px] text-[#3e3e3e] border-b-[1px]"
                 >
                   <Link
                     href={`/place?target=${item.cust_no}`}
-                    className="w-full"
+                    className="w-full flex justify-between items-center"
                   >
                     <div className="w-[60%]">
                       <div className="font-bold text-[4vw] sm:text-lg mb-[10px]">
