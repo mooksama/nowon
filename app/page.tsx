@@ -5,6 +5,7 @@ import { fetcher } from "@/libs/client/utils";
 import useSWR from "swr";
 import { Latest, LatestResponse } from "@/types/index";
 import { useState } from "react";
+import Link from "@/node_modules/next/link";
 
 export default function Home() {
   const [type, setType] = useState("desc");
@@ -87,20 +88,22 @@ export default function Home() {
                 key={index}
                 className="p-[3vw] sm:p-[15px] bg-[#3D62AD] rounded-lg text-white"
               >
-                <div className="text-right text-[3vw] sm:text-sm">
-                  {item.type}
-                </div>
-                <div className="font-bold text-[4vw] sm:text-lg">
-                  {item.cust_name}
-                </div>
-                <div
-                  className={`text-[5.5vw] sm:text-2xl font-bold ${
-                    type === "name" ? "text-white" : getTextColor(index)
-                  }`}
-                >
-                  {item.daily_sum}
-                  <span className="text-[3vw] sm:text-sm"> ㎾h</span>
-                </div>
+                <Link href={`/place?target=${item.cust_no}`}>
+                  <div className="text-right text-[3vw] sm:text-sm">
+                    {item.type}
+                  </div>
+                  <div className="font-bold text-[4vw] sm:text-lg">
+                    {item.cust_name}
+                  </div>
+                  <div
+                    className={`text-[5.5vw] sm:text-2xl font-bold ${
+                      type === "name" ? "text-white" : getTextColor(index)
+                    }`}
+                  >
+                    {item.daily_sum}
+                    <span className="text-[3vw] sm:text-sm"> ㎾h</span>
+                  </div>
+                </Link>
               </li>
             ))}
           </ul>

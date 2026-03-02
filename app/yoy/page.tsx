@@ -5,6 +5,7 @@ import useSWR from "swr";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Yoy, YoyResponse } from "@/types/index";
+import Link from "@/node_modules/next/link";
 
 export default function Yoy() {
   const [month, setMonth] = useState(1);
@@ -148,52 +149,56 @@ export default function Yoy() {
                   key={index}
                   className="sm:px-0 px-[5vw] py-[20px] text-[#3e3e3e] border-b-[1px] flex justify-between items-center"
                 >
-                  <div className="w-[60%]">
-                    <div className="font-bold text-[4vw] sm:text-lg mb-[10px]">
-                      {item.cust_name}
-                    </div>
-                    <div className="flex-col">
-                      <div className="flex h-[15px] items-center mb-[10px]">
-                        <div className="mr-[10px] text-[3vw] sm:text-[14px] min-w-fit shrink-0">
-                          작년
+                  <Link href={`/place?target=${item.cust_no}`}>
+                    <div className="w-[60%]">
+                      <div className="font-bold text-[4vw] sm:text-lg mb-[10px]">
+                        {item.cust_name}
+                      </div>
+                      <div className="flex-col">
+                        <div className="flex h-[15px] items-center mb-[10px]">
+                          <div className="mr-[10px] text-[3vw] sm:text-[14px] min-w-fit shrink-0">
+                            작년
+                          </div>
+                          <div className="flex-1 h-full">
+                            <div
+                              className="bg-slate-200 h-[100%] transition-all duration-1000 ease-in-out"
+                              style={{
+                                width: animated ? `${lastWidth}%` : "0%",
+                              }}
+                            ></div>
+                          </div>
+                          <div className="ml-[10px] text-[3vw] sm:text-[14px] shrink-0">
+                            {formatNumber(item.lastYear)}k
+                          </div>
                         </div>
-                        <div className="flex-1 h-full">
-                          <div
-                            className="bg-slate-200 h-[100%] transition-all duration-1000 ease-in-out"
-                            style={{
-                              width: animated ? `${lastWidth}%` : "0%",
-                            }}
-                          ></div>
-                        </div>
-                        <div className="ml-[10px] text-[3vw] sm:text-[14px] shrink-0">
-                          {formatNumber(item.lastYear)}k
+                        <div className="flex h-[15px] items-center">
+                          <div className="mr-[10px] text-[3vw] sm:text-[14px] min-w-fit shrink-0">
+                            올해
+                          </div>
+                          <div className="flex-1 h-full">
+                            <div
+                              className="bg-blue-500 h-[100%] transition-all duration-1000 ease-in-out"
+                              style={{
+                                width: animated ? `${thisWidth}%` : "0%",
+                              }}
+                            ></div>
+                          </div>
+                          <div className="ml-[10px] text-[3vw] sm:text-[14px] shrink-0">
+                            {formatNumber(item.thisYear)}k
+                          </div>
                         </div>
                       </div>
-                      <div className="flex h-[15px] items-center">
-                        <div className="mr-[10px] text-[3vw] sm:text-[14px] min-w-fit shrink-0">
-                          올해
-                        </div>
-                        <div className="flex-1 h-full">
-                          <div
-                            className="bg-blue-500 h-[100%] transition-all duration-1000 ease-in-out"
-                            style={{
-                              width: animated ? `${thisWidth}%` : "0%",
-                            }}
-                          ></div>
-                        </div>
-                        <div className="ml-[10px] text-[3vw] sm:text-[14px] shrink-0">
-                          {formatNumber(item.thisYear)}k
-                        </div>
+                    </div>
+                    <div className="justify-items-end">
+                      <div className="text-[3.25vw] sm:text-[14px]">
+                        전년대비
+                      </div>
+                      <div className="text-[5vw] sm:text-[24px] font-bold">
+                        {formatNumber(item.diff)}
+                        <span className="text-[3vw] sm:text-[14px]"> ㎾h</span>
                       </div>
                     </div>
-                  </div>
-                  <div className="justify-items-end">
-                    <div className="text-[3.25vw] sm:text-[14px]">전년대비</div>
-                    <div className="text-[5vw] sm:text-[24px] font-bold">
-                      {formatNumber(item.diff)}
-                      <span className="text-[3vw] sm:text-[14px]"> ㎾h</span>
-                    </div>
-                  </div>
+                  </Link>
                 </li>
               );
             })}

@@ -9,6 +9,7 @@ import { ApartmentResponse } from "@/types";
 import { Place } from "@/types/index";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
+import { useSearchParams } from "next/navigation";
 import useSWR from "swr";
 
 export default function Place() {
@@ -26,10 +27,14 @@ export default function Place() {
   const getGridItemId = (value: string) => {
     setGridItemId(value);
   };
+
   const { data, isLoading } = useSWR<ApartmentResponse>(
     `/place/api?type=${type}&dong=${dong}&keyword=${debouncedKeyword}&target=${gridItemId}`,
     fetcher
   );
+
+  const searchParams = useSearchParams();
+
   const onChange = (value: any) => {
     setType(value.type);
     setDong(value.dong);
@@ -53,6 +58,10 @@ export default function Place() {
       clearTimeout(timer);
     };
   }, [keyword]);
+
+  useEffect(() => {
+    setGridItemId(searchParams.get("target"));
+  }, [searchParams]);
 
   return (
     <main className="flex px-[6vw] my-[4vw] sm:gap-[48px] sm:px-[96px] sm:my-[30px] mt-[27.5vw] sm:mt-[110px] justify-center">
