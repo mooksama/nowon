@@ -39,7 +39,7 @@ export default function Home() {
       <div className="flex sm:gap-[48px] my-[4.5vw] sm:px-[96px] sm:my-[30px] sm:min-w-[1536px] justify-center min-h-[100vh]">
         <section className="flex-none w-[100vw] sm:w-[45vw] sm:min-w-[622px] h-auto min-h-full">
           <h2 className="text-[4.5vw] sm:text-[24px] font-bold text-[#3e3e3e] m-auto text-center">
-            실시간 전기소비
+            전기소비 현황
           </h2>
           <h3 className="text-[3.25vw] sm:text-[14px] text-[#3e3e3e] m-auto text-center">
             {isLoading

@@ -53,7 +53,7 @@ export default function Nav() {
                     pathname == "/" && "text-[#3D62AD]"
                   } border-t-[1px] border-[#e5e5e5] hover:text-[#3D62AD] cursor-pointer block px-[6vw] py-[4vw]`}
                 >
-                  홈
+                  현황
                 </Link>
               </li>
               <li>
@@ -99,7 +99,7 @@ export default function Nav() {
                 pathname == "/" && "text-[#3D62AD]"
               } border-b-[3px] border-transparent py-6 px-2 hover:text-[#3D62AD] cursor-pointer`}
             >
-              실시간
+              현황
             </Link>
           </li>
           <li>

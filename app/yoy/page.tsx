@@ -149,7 +149,10 @@ export default function Yoy() {
                   key={index}
                   className="sm:px-0 px-[5vw] py-[20px] text-[#3e3e3e] border-b-[1px] flex justify-between items-center"
                 >
-                  <Link href={`/place?target=${item.cust_no}`}>
+                  <Link
+                    href={`/place?target=${item.cust_no}`}
+                    className="w-full"
+                  >
                     <div className="w-[60%]">
                       <div className="font-bold text-[4vw] sm:text-lg mb-[10px]">
                         {item.cust_name}

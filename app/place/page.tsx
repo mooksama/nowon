@@ -60,6 +60,7 @@ export default function Place() {
   }, [keyword]);
 
   useEffect(() => {
+    if (searchParams.get("target") == null) return;
     setGridItemId(searchParams.get("target"));
   }, [searchParams]);
 
@@ -180,7 +181,7 @@ export default function Place() {
               </div>
             </form>
           </div>
-          <div className="grid grid-cols-[50%_50%] text-center px-[3.75vw] py-[2.5vw] text-[3.25vw] sm:px-[15px] sm:py-[10px] sm:text-[14px] text-[#5e5e5e] bg-[#fafafa] border-[1px] border-[#e5e5e5]">
+          <div className="grid grid-cols-[50%_50%] text-center pl-[3.75vw] py-[2.5vw] text-[3.25vw] sm:px-[15px] sm:py-[10px] sm:text-[14px] text-[#5e5e5e] bg-[#fafafa] border-[1px] border-[#e5e5e5]">
             <span className="text-left">시설명</span>
             <span className="text-left">주소</span>
           </div>
@@ -300,7 +301,7 @@ export default function Place() {
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
-                stroke-width="1.5"
+                strokeWidth="1.5"
                 stroke="currentColor"
                 className="w-[25px]"
               >
@@ -324,7 +325,7 @@ export default function Place() {
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
-                stroke-width="1.5"
+                strokeWidth="1.5"
                 stroke="currentColor"
                 className="w-[25px]"
               >
@@ -349,7 +350,7 @@ export default function Place() {
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
-                stroke-width="1.5"
+                strokeWidth="1.5"
                 stroke="currentColor"
                 className="w-[25px]"
               >
@@ -374,7 +375,7 @@ export default function Place() {
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
-                stroke-width="1.5"
+                strokeWidth="1.5"
                 stroke="currentColor"
                 className="w-[25px]"
               >
@@ -398,7 +399,7 @@ export default function Place() {
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
                 viewBox="0 0 24 24"
-                stroke-width="1.5"
+                strokeWidth="1.5"
                 stroke="currentColor"
                 className="w-[25px]"
               >
@@ -542,17 +543,6 @@ export default function Place() {
             isMobile={isMobile}
           />
         </ChartArticle>
-        {/* <ChartArticle
-          title="여름겨울 전력소비 추이"
-          auxInfo="단위 : ㎾h"
-          isMultiChart={false}
-        >
-          <LineChart__placeSummerWinter
-            seriesSummer={targetConsumptionSummer}
-            seriesWinter={targetConsumptionWinter}
-            isMobile={isMobile}
-          />
-        </ChartArticle> */}
       </section>
     </main>
   );
