@@ -15,11 +15,11 @@ model customers {
   cust_name             String?      @db.VarChar(100)
   building_name         String?      @db.VarChar(200)
   type                  String?      @db.VarChar(30)
+  dong                  String?      @db.VarChar(30)
   life_classification   String?      @db.VarChar(50)
   site_area             String?      @db.VarChar(50)
   total_floor_area      String?      @db.VarChar(50)
   region                String?      @db.VarChar(100)
-  district              String?      @db.VarChar(100)
   building_area         String?      @db.VarChar(50)
   floor_area_ratio      String?      @db.VarChar(50)
   structure_type        String?      @db.VarChar(100)
@@ -28,8 +28,15 @@ model customers {
   roof_type             String?      @db.VarChar(100)
   contract_power        String?      @db.VarChar(50)
   max_demand_power      String?      @db.VarChar(50)
+  max_summer            Int?
+  max_winter            Int?
+  pay_month_avg         Int?
+  pay_month_save        Int?
+  solar_capa            Int?   
   phone                 String?      @db.VarChar(50)
   address               String?      @db.VarChar(200)
+  latitude              Float?
+  longitude             Float?
   created_at            DateTime     @default(now())
   updated_at            DateTime     @updatedAt
   power_data            power_data[]

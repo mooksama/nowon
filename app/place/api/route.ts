@@ -1,13 +1,15 @@
 import prisma from "@/libs/server/prisma";
+import { Place, PlaceSearched, Yoy } from "@/types/index";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(request: NextRequest) {
   const url = new URL(request.url);
   const searchParams = new URLSearchParams(url.search);
-  const gu = searchParams.get("gu");
+  const type = searchParams.get("type");
   const dong = searchParams.get("dong");
   const keyword = searchParams.get("keyword");
   const target = searchParams.get("target");
+
   let combinedKeyword = [];
   const letterArray = keyword?.split("");
   if (letterArray) {
@@ -19,17 +21,17 @@ export async function GET(request: NextRequest) {
   }
   const filteredKeyword = combinedKeyword.filter((word) => word.length >= 2);
   const ultimateKeyword = filteredKeyword.map((word) => ({
-    name: {
+    cust_name: {
       contains: word,
     },
   }));
 
-  const apartment = await prisma.apartment.findMany({
+  const list = await prisma.customers.findMany({
     where: {
       OR: ultimateKeyword.length === 0 ? undefined : ultimateKeyword,
       AND: [
         {
-          gu: Number(gu) == 0 ? undefined : String(gu),
+          type: Number(type) == 0 ? undefined : String(type),
         },
         {
           dong: Number(dong) == 0 ? undefined : String(dong),
@@ -38,113 +40,229 @@ export async function GET(request: NextRequest) {
     },
   });
 
-  const searchedApartment = apartment.map((apt) => {
+  const listSearched = list.map((place: Place) => {
     const count = filteredKeyword.filter((item) =>
-      apt.name.includes(item)
+      place.cust_name.includes(item)
     ).length;
     return {
-      id: apt.id,
-      name: apt.name,
-      address: apt.address,
-      gu: apt.gu,
-      dong: apt.dong,
-      use_date: apt.use_date,
-      household: apt.household,
-      contract: apt.contract,
-      meter_date: apt.meter_date,
-      latitude: apt.latitude,
-      longitude: apt.longitude,
+      id: place.cust_no,
+      name: place.cust_name,
+      address: place.address,
       count: count,
     };
   });
 
-  const searchedApartmentSorted = searchedApartment.sort(
-    (a, b) => b.count - a.count
+  const listSorted = listSearched.sort(
+    (a: PlaceSearched, b: PlaceSearched) => b.count - a.count
   );
 
-  const consumption2021 = await prisma.apt_elec_consump.groupBy({
-    where: {
-      month: {
-        gt: 6,
-        lt: 12,
-      },
-      year: {
-        equals: 2021,
-      },
+  const latest = await prisma.power_data.findFirst({
+    orderBy: {
+      data_date: "desc",
     },
-    by: ["apartment_id", "year"],
-    _sum: {
-      consumption: true,
+    select: {
+      data_date: true,
     },
   });
-  const consumption2022 = await prisma.apt_elec_consump.groupBy({
+
+  const targeting = await prisma.customers.findUnique({
     where: {
-      month: {
-        gt: 6,
-        lt: 12,
-      },
-      year: {
-        equals: 2022,
-      },
-    },
-    by: ["apartment_id", "year"],
-    _sum: {
-      consumption: true,
-    },
-  });
-  const dongList = await prisma.apartment.groupBy({
-    by: ["gu", "dong"],
-  });
-  const targeting = await prisma.apartment.findUnique({
-    where: {
-      id: Number(target),
+      cust_no: String(target),
     },
     include: {
-      consumption: true,
+      power_data: {
+        where: {
+          data_date: {
+            equals: latest.data_date,
+          },
+        },
+        select: {
+          data_date: true,
+          h00_15: true,
+          h00_30: true,
+          h00_45: true,
+          h01_00: true,
+          h01_15: true,
+          h01_30: true,
+          h01_45: true,
+          h02_00: true,
+          h02_15: true,
+          h02_30: true,
+          h02_45: true,
+          h03_00: true,
+          h03_15: true,
+          h03_30: true,
+          h03_45: true,
+          h04_00: true,
+          h04_15: true,
+          h04_30: true,
+          h04_45: true,
+          h05_00: true,
+          h05_15: true,
+          h05_30: true,
+          h05_45: true,
+          h06_00: true,
+          h06_15: true,
+          h06_30: true,
+          h06_45: true,
+          h07_00: true,
+          h07_15: true,
+          h07_30: true,
+          h07_45: true,
+          h08_00: true,
+          h08_15: true,
+          h08_30: true,
+          h08_45: true,
+          h09_00: true,
+          h09_15: true,
+          h09_30: true,
+          h09_45: true,
+          h10_00: true,
+          h10_15: true,
+          h10_30: true,
+          h10_45: true,
+          h11_00: true,
+          h11_15: true,
+          h11_30: true,
+          h11_45: true,
+          h12_00: true,
+          h12_15: true,
+          h12_30: true,
+          h12_45: true,
+          h13_00: true,
+          h13_15: true,
+          h13_30: true,
+          h13_45: true,
+          h14_00: true,
+          h14_15: true,
+          h14_30: true,
+          h14_45: true,
+          h15_00: true,
+          h15_15: true,
+          h15_30: true,
+          h15_45: true,
+          h16_00: true,
+          h16_15: true,
+          h16_30: true,
+          h16_45: true,
+          h17_00: true,
+          h17_15: true,
+          h17_30: true,
+          h17_45: true,
+          h18_00: true,
+          h18_15: true,
+          h18_30: true,
+          h18_45: true,
+          h19_00: true,
+          h19_15: true,
+          h19_30: true,
+          h19_45: true,
+          h20_00: true,
+          h20_15: true,
+          h20_30: true,
+          h20_45: true,
+          h21_00: true,
+          h21_15: true,
+          h21_30: true,
+          h21_45: true,
+          h22_00: true,
+          h22_15: true,
+          h22_30: true,
+          h22_45: true,
+          h23_00: true,
+          h23_15: true,
+          h23_30: true,
+          h23_45: true,
+          h24_00: true,
+        },
+      },
     },
   });
 
-  const apartmentBasicInfo = await prisma.apartment.findMany({
-    select: {
-      id: true,
-      name: true,
-      address: true,
-    },
-  });
+  const now = new Date();
+  const thisYear = now.getFullYear();
+  const lastYear = thisYear - 1;
 
-  const consumptionDiff = consumption2022.map((entry2022) => {
-    const entry2021 = consumption2021.find(
-      (item) => item.apartment_id === entry2022.apartment_id
-    );
-    const basicInfo = apartmentBasicInfo.find(
-      (item) => item.id === entry2022.apartment_id
-    );
-    if (entry2021) {
-      return {
-        apartment_id: entry2022.apartment_id,
-        name: basicInfo?.name,
-        address: basicInfo?.address,
-        consumption2021: Number(entry2021._sum.consumption),
-        consumption2022: Number(entry2022._sum.consumption),
-        increased:
-          Number(entry2021._sum.consumption) -
-          Number(entry2022._sum.consumption),
-      };
-    }
-    return null;
-  });
+  const yoy = await prisma.$queryRaw<
+    { month: number; lastYear: number; thisYear: number }[]
+  >`
+    SELECT 
+      m.month,
+      COALESCE(SUM(CASE WHEN YEAR(p.data_date) = ${lastYear} THEN (
+        IFNULL(p.h00_15,0) + IFNULL(p.h00_30,0) + IFNULL(p.h00_45,0) + IFNULL(p.h01_00,0) +
+        IFNULL(p.h01_15,0) + IFNULL(p.h01_30,0) + IFNULL(p.h01_45,0) +
+        IFNULL(p.h02_00,0) + IFNULL(p.h02_15,0) + IFNULL(p.h02_30,0) + IFNULL(p.h02_45,0) +
+        IFNULL(p.h03_00,0) + IFNULL(p.h03_15,0) + IFNULL(p.h03_30,0) + IFNULL(p.h03_45,0) +
+        IFNULL(p.h04_00,0) + IFNULL(p.h04_15,0) + IFNULL(p.h04_30,0) + IFNULL(p.h04_45,0) +
+        IFNULL(p.h05_00,0) + IFNULL(p.h05_15,0) + IFNULL(p.h05_30,0) + IFNULL(p.h05_45,0) +
+        IFNULL(p.h06_00,0) + IFNULL(p.h06_15,0) + IFNULL(p.h06_30,0) + IFNULL(p.h06_45,0) +
+        IFNULL(p.h07_00,0) + IFNULL(p.h07_15,0) + IFNULL(p.h07_30,0) + IFNULL(p.h07_45,0) +
+        IFNULL(p.h08_00,0) + IFNULL(p.h08_15,0) + IFNULL(p.h08_30,0) + IFNULL(p.h08_45,0) +
+        IFNULL(p.h09_00,0) + IFNULL(p.h09_15,0) + IFNULL(p.h09_30,0) + IFNULL(p.h09_45,0) +
+        IFNULL(p.h10_00,0) + IFNULL(p.h10_15,0) + IFNULL(p.h10_30,0) + IFNULL(p.h10_45,0) +
+        IFNULL(p.h11_00,0) + IFNULL(p.h11_15,0) + IFNULL(p.h11_30,0) + IFNULL(p.h11_45,0) +
+        IFNULL(p.h12_00,0) + IFNULL(p.h12_15,0) + IFNULL(p.h12_30,0) + IFNULL(p.h12_45,0) +
+        IFNULL(p.h13_00,0) + IFNULL(p.h13_15,0) + IFNULL(p.h13_30,0) + IFNULL(p.h13_45,0) +
+        IFNULL(p.h14_00,0) + IFNULL(p.h14_15,0) + IFNULL(p.h14_30,0) + IFNULL(p.h14_45,0) +
+        IFNULL(p.h15_00,0) + IFNULL(p.h15_15,0) + IFNULL(p.h15_30,0) + IFNULL(p.h15_45,0) +
+        IFNULL(p.h16_00,0) + IFNULL(p.h16_15,0) + IFNULL(p.h16_30,0) + IFNULL(p.h16_45,0) +
+        IFNULL(p.h17_00,0) + IFNULL(p.h17_15,0) + IFNULL(p.h17_30,0) + IFNULL(p.h17_45,0) +
+        IFNULL(p.h18_00,0) + IFNULL(p.h18_15,0) + IFNULL(p.h18_30,0) + IFNULL(p.h18_45,0) +
+        IFNULL(p.h19_00,0) + IFNULL(p.h19_15,0) + IFNULL(p.h19_30,0) + IFNULL(p.h19_45,0) +
+        IFNULL(p.h20_00,0) + IFNULL(p.h20_15,0) + IFNULL(p.h20_30,0) + IFNULL(p.h20_45,0) +
+        IFNULL(p.h21_00,0) + IFNULL(p.h21_15,0) + IFNULL(p.h21_30,0) + IFNULL(p.h21_45,0) +
+        IFNULL(p.h22_00,0) + IFNULL(p.h22_15,0) + IFNULL(p.h22_30,0) + IFNULL(p.h22_45,0) +
+        IFNULL(p.h23_00,0) + IFNULL(p.h23_15,0) + IFNULL(p.h23_30,0) + IFNULL(p.h23_45,0) +
+        IFNULL(p.h24_00,0)
+      ) END), 0) AS lastYear,
+      COALESCE(SUM(CASE WHEN YEAR(p.data_date) = ${thisYear} THEN (
+        IFNULL(p.h00_15,0) + IFNULL(p.h00_30,0) + IFNULL(p.h00_45,0) + IFNULL(p.h01_00,0) +
+        IFNULL(p.h01_15,0) + IFNULL(p.h01_30,0) + IFNULL(p.h01_45,0) +
+        IFNULL(p.h02_00,0) + IFNULL(p.h02_15,0) + IFNULL(p.h02_30,0) + IFNULL(p.h02_45,0) +
+        IFNULL(p.h03_00,0) + IFNULL(p.h03_15,0) + IFNULL(p.h03_30,0) + IFNULL(p.h03_45,0) +
+        IFNULL(p.h04_00,0) + IFNULL(p.h04_15,0) + IFNULL(p.h04_30,0) + IFNULL(p.h04_45,0) +
+        IFNULL(p.h05_00,0) + IFNULL(p.h05_15,0) + IFNULL(p.h05_30,0) + IFNULL(p.h05_45,0) +
+        IFNULL(p.h06_00,0) + IFNULL(p.h06_15,0) + IFNULL(p.h06_30,0) + IFNULL(p.h06_45,0) +
+        IFNULL(p.h07_00,0) + IFNULL(p.h07_15,0) + IFNULL(p.h07_30,0) + IFNULL(p.h07_45,0) +
+        IFNULL(p.h08_00,0) + IFNULL(p.h08_15,0) + IFNULL(p.h08_30,0) + IFNULL(p.h08_45,0) +
+        IFNULL(p.h09_00,0) + IFNULL(p.h09_15,0) + IFNULL(p.h09_30,0) + IFNULL(p.h09_45,0) +
+        IFNULL(p.h10_00,0) + IFNULL(p.h10_15,0) + IFNULL(p.h10_30,0) + IFNULL(p.h10_45,0) +
+        IFNULL(p.h11_00,0) + IFNULL(p.h11_15,0) + IFNULL(p.h11_30,0) + IFNULL(p.h11_45,0) +
+        IFNULL(p.h12_00,0) + IFNULL(p.h12_15,0) + IFNULL(p.h12_30,0) + IFNULL(p.h12_45,0) +
+        IFNULL(p.h13_00,0) + IFNULL(p.h13_15,0) + IFNULL(p.h13_30,0) + IFNULL(p.h13_45,0) +
+        IFNULL(p.h14_00,0) + IFNULL(p.h14_15,0) + IFNULL(p.h14_30,0) + IFNULL(p.h14_45,0) +
+        IFNULL(p.h15_00,0) + IFNULL(p.h15_15,0) + IFNULL(p.h15_30,0) + IFNULL(p.h15_45,0) +
+        IFNULL(p.h16_00,0) + IFNULL(p.h16_15,0) + IFNULL(p.h16_30,0) + IFNULL(p.h16_45,0) +
+        IFNULL(p.h17_00,0) + IFNULL(p.h17_15,0) + IFNULL(p.h17_30,0) + IFNULL(p.h17_45,0) +
+        IFNULL(p.h18_00,0) + IFNULL(p.h18_15,0) + IFNULL(p.h18_30,0) + IFNULL(p.h18_45,0) +
+        IFNULL(p.h19_00,0) + IFNULL(p.h19_15,0) + IFNULL(p.h19_30,0) + IFNULL(p.h19_45,0) +
+        IFNULL(p.h20_00,0) + IFNULL(p.h20_15,0) + IFNULL(p.h20_30,0) + IFNULL(p.h20_45,0) +
+        IFNULL(p.h21_00,0) + IFNULL(p.h21_15,0) + IFNULL(p.h21_30,0) + IFNULL(p.h21_45,0) +
+        IFNULL(p.h22_00,0) + IFNULL(p.h22_15,0) + IFNULL(p.h22_30,0) + IFNULL(p.h22_45,0) +
+        IFNULL(p.h23_00,0) + IFNULL(p.h23_15,0) + IFNULL(p.h23_30,0) + IFNULL(p.h23_45,0) +
+        IFNULL(p.h24_00,0)
+      ) END), 0) AS thisYear
+    FROM (
+      SELECT 1 AS month UNION ALL
+      SELECT 2 UNION ALL
+      SELECT 3 UNION ALL
+      SELECT 4 UNION ALL
+      SELECT 5 UNION ALL
+      SELECT 6 UNION ALL
+      SELECT 7 UNION ALL
+      SELECT 8 UNION ALL
+      SELECT 9 UNION ALL
+      SELECT 10 UNION ALL
+      SELECT 11 UNION ALL
+      SELECT 12
+    ) m
+    LEFT JOIN power_data p
+      ON MONTH(p.data_date) = m.month
+      AND p.cust_no = ${target}
+      AND YEAR(p.data_date) IN (${lastYear}, ${thisYear})
+    GROUP BY m.month
+    ORDER BY m.month ASC
+  `;
 
-  const validConsumptionDiff = consumptionDiff.filter(
-    (entry) => entry !== null
-  );
-
-  validConsumptionDiff.sort((a, b) => b!.increased - a!.increased);
-  const top10ConsumptionDiff = validConsumptionDiff.slice(0, 10);
-
-  return NextResponse.json({
-    searchedApartmentSorted,
-    dongList,
-    targeting,
-    top10ConsumptionDiff,
-  });
+  return NextResponse.json({ list: listSorted, target: { targeting, yoy } });
 }

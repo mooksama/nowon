@@ -33,16 +33,42 @@ interface Yoy {
   diff: string;
 }
 
-interface Apartment {
-  id: number;
-  name: string;
+interface Place {
+  cust_no: string;
+  meter_no: string;
+  cust_name: string;
+  building_name: string;
+  type: string;
+  dong: string;
+  life_classification  : string;
+  site_area: string;
+  total_floor_area: string;
+  region: string; 
+  building_area: string;
+  floor_area_ratio: string;
+  structure_type: string;
+  building_use: string;
+  floor_count: string;
+  roof_type: string;
+  contract_power: string;
+  max_demand_power: string;
+  max_summer: number;
+  max_winter: number;
+  pay_month_avg: number;
+  pay_month_save: number;
+  solar_capa: number;   
+  phone: string;
   address: string;
-  gu: string | number;
-  dong: string | number;
-  use_date: number;
-  household: number;
-  contract: number;
-  meter_date: number;
   latitude: number;
   longitude: number;
+  created_at            DateTime     @default(now())
+  updated_at            DateTime     @updatedAt
+  power_data   power_data[]
+}
+
+interface PlaceSearched {
+  id: string;
+  name: string;
+  address: string;
+  count: number;
 }
