@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import NowonLogo from "public/images/nowon-logo.svg";
+import NowonLogoAlone from "public/images/nowon-logo-alone.svg";
 import Weather from "./Weather";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -21,8 +22,9 @@ export default function Nav() {
   return isMobile ? (
     <header className="flex sm:hidden items-center justify-between px-[5vw] h-[20vw] min-w-[100vw] bg-white fixed top-0 left-0 right-0 shadow-md z-50">
       <Link href="/" className="cursor-pointer">
-        <Image src={NowonLogo} alt="메인 로고" className="w-[30vw]" />
+        <Image src={NowonLogoAlone} alt="메인 로고" className="w-[11vw]" />
       </Link>
+      <Weather />
       <div>
         <svg
           onClick={onHamburgerClick}
@@ -31,7 +33,7 @@ export default function Nav() {
           viewBox="0 0 24 24"
           strokeWidth="1.5"
           stroke="currentColor"
-          className="w-[8vw] h-[8vw] text-[#3e3e3e] relative"
+          className="w-[8vw] h-[8vw] ml-[2vw] text-[#3e3e3e] relative"
         >
           <path
             strokeLinecap="round"

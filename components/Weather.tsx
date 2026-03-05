@@ -103,14 +103,14 @@ export default function Weather() {
                 : ""
             }
             alt="날씨"
-            className="mr-[-10px]"
+            className="mr-[-10px] sm:block hidden"
           />
           <div>
-            <div className="text-[14px] text-[#5e5e5e]">
+            <div className="text-[3.25vw] sm:text-[14px] text-[#5e5e5e]">
               서울특별시 노원구
               <span className="text-[#3D62AD]"> {statusTemperature}℃</span>
             </div>
-            <div className="text-[14px] text-[#3e3e3e]">
+            <div className="text-[3.25vw] sm:text-[14px] text-[#3e3e3e]">
               미세먼지
               <span
                 className={
