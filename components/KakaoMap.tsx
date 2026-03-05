@@ -2,13 +2,12 @@
 
 import { useEffect, useState } from "react";
 
-export function KakaoMap({ data, pinType, init, targetId }: any) {
+export function KakaoMap({ data, pinType, init }: any) {
   const [kakaoMap, setKakaoMap] = useState<any>(null);
   const [zoomStart, setZoomStart] = useState(false);
   const [pinRefresh, setPinRefresh] = useState(false);
   const [pinWidth, setPinWidth] = useState<number>(init.pinWidth);
   const [targetPin, setTargetPin] = useState<any>();
-  const [pinArray, setPinArray] = useState([]);
 
   useEffect(() => {
     if (kakaoMap == null) {

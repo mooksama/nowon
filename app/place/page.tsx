@@ -4,7 +4,11 @@ import { BarChart__Daily, BarChart__Monthly } from "@/components/Chart";
 import ChartArticle from "@/components/ChartArticle";
 import { KakaoMap } from "@/components/KakaoMap";
 import { useIsMobile } from "@/libs/client/useIsMobile";
-import { fetcher, formatKoreanUnit } from "@/libs/client/utils";
+import {
+  fetcher,
+  formatKoreanUnit,
+  formatNumberWithPoint,
+} from "@/libs/client/utils";
 import { PlaceResponse } from "@/types";
 import { Place, PlaceSearched } from "@/types/index";
 import { useEffect, useRef, useState } from "react";
@@ -455,14 +459,17 @@ export default function Place() {
                 <th className="p-[2vw] pt-[2.5vw] sm:p-[8px] sm:pt-[10px] w-[15%] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
                   대지면적
                 </th>
-                <td className="p-[8px] pl-[15px] pt-[10px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
-                  {data?.target.targeting.site_area}
+                <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] w-[35%] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
+                  {formatNumberWithPoint(data?.target.targeting.site_area)}㎡
                 </td>
                 <th className="p-[2vw] pt-[2.5vw] sm:p-[8px] sm:pt-[10px] w-[15%] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
                   연면적
                 </th>
-                <td className="p-[8px] pl-[15px] pt-[10px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
-                  {data?.target.targeting.total_floor_area}
+                <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] w-[35%] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
+                  {formatNumberWithPoint(
+                    data?.target.targeting.total_floor_area
+                  )}
+                  ㎡
                 </td>
               </tr>
               <tr>
@@ -470,13 +477,17 @@ export default function Place() {
                   건축면적
                 </th>
                 <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] w-[35%] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
-                  {data?.target.targeting.building_area}
+                  {formatNumberWithPoint(data?.target.targeting.building_area)}
+                  ㎡
                 </td>
                 <th className="p-[2vw] pt-[2.5vw] sm:p-[8px] sm:pt-[10px] w-[15%] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
                   용적률면적
                 </th>
                 <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] w-[35%] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
-                  {data?.target.targeting.floor_area_ratio}
+                  {formatNumberWithPoint(
+                    data?.target.targeting.floor_area_ratio
+                  )}
+                  ㎡
                 </td>
               </tr>
               <tr>

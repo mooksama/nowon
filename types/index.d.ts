@@ -51,11 +51,11 @@ interface Place {
   type: string;
   dong: string;
   life_classification: string;
-  site_area: string;
-  total_floor_area: string;
+  site_area: number;
+  total_floor_area: number;
   region: string;
-  building_area: string;
-  floor_area_ratio: string;
+  building_area: number;
+  floor_area_ratio: number;
   structure_type: string;
   building_use: string;
   floor_count: string;

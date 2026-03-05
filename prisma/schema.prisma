@@ -17,11 +17,11 @@ model customers {
   type                  String?      @db.VarChar(30)
   dong                  String?      @db.VarChar(30)
   life_classification   String?      @db.VarChar(50)
-  site_area             String?      @db.VarChar(50)
-  total_floor_area      String?      @db.VarChar(50)
+  site_area             Float?
+  total_floor_area      Float?
   region                String?      @db.VarChar(100)
-  building_area         String?      @db.VarChar(50)
-  floor_area_ratio      String?      @db.VarChar(50)
+  building_area         Float?
+  floor_area_ratio      Float?
   structure_type        String?      @db.VarChar(100)
   building_use          String?      @db.VarChar(200)
   floor_count           String?      @db.VarChar(100)
