@@ -17,7 +17,9 @@ interface Latest {
   cust_no: string;
   cust_name: string;
   type: string;
+  total_floor_area: number;
   daily_sum: string;
+  hourly: number[];
 }
 
 interface LatestFormValue {

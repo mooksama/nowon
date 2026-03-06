@@ -1,9 +1,121 @@
 "use client"; // if you use app dir, don't forget this line
 
+import { data } from "@/node_modules/autoprefixer/lib/autoprefixer";
 import { BarChart__DailyProps, BarChart__MonthlyProps } from "@/types/index";
 import dynamic from "next/dynamic";
 
 const ApexChart = dynamic(() => import("react-apexcharts"), { ssr: false });
+
+export function BarChartInCard({ seriesHourly, isMobile }) {
+  let categories = [];
+  for (let i = 0; i < 24; i++) {
+    const hour = String(i).padStart(2, "0");
+    const nextHour = String(i + 1).padStart(2, "0");
+    categories.push(`${hour}:00~${nextHour}:00`);
+  }
+
+  const data = JSON.parse(seriesHourly);
+  const max = Math.max(...data);
+
+  const option = {
+    chart: {
+      fontFamily: "__Inter_e66fe9",
+      stacked: false,
+      toolbar: {
+        show: false,
+      },
+      sparkline: {
+        enabled: true,
+      },
+    },
+    colors: [
+      ({ value }: any) => {
+        return value === max ? "#ffffff" : "#ffffff70";
+      },
+    ],
+    responsive: [
+      {
+        breakpoint: 480,
+        options: {
+          legend: {
+            position: "bottom",
+            offsetX: 0,
+            offsetY: 0,
+          },
+        },
+      },
+    ],
+    states: {
+      hover: {
+        filter: {
+          type: "lighten",
+          value: 1,
+        },
+      },
+    },
+    dataLabels: {
+      enabled: false,
+    },
+    plotOptions: {
+      bar: {
+        borderRadius: isMobile ? 2 : 3,
+        dataLabels: {
+          total: {
+            enabled: true,
+            style: {
+              fontSize: "13px",
+              fontWeight: 900,
+            },
+          },
+        },
+      },
+    },
+    xaxis: {
+      categories: categories,
+      labels: {
+        show: false,
+      },
+      tickAmount: 5, // 한 시간 단위로만 보이게
+    },
+    yaxis: {
+      show: false,
+    },
+    legend: {
+      itemMargin: {
+        horizontal: 10,
+        vertical: 10,
+      },
+    },
+    fill: {
+      opacity: 1,
+    },
+    tooltip: {
+      theme: "dark",
+      shared: true,
+      intersect: false,
+      x: {
+        formatter: (val: string | number) => `${val}`,
+      },
+      y: {
+        formatter: (data: number) => `${data.toLocaleString("ko-kr")}㎾h`,
+        title: {
+          formatter: () => "",
+        },
+      },
+    },
+  };
+
+  const series = [
+    {
+      data: data,
+    },
+  ];
+  return (
+    <>
+      <ApexChart type="bar" options={option} series={series} height="70px" />
+    </>
+  );
+}
 
 export function BarChart__Daily({
   seriesDaily,

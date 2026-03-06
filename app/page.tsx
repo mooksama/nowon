@@ -1,13 +1,16 @@
 "use client";
 
 import { useForm } from "react-hook-form";
-import { fetcher } from "@/libs/client/utils";
+import { fetcher, formatNumberWithPoint } from "@/libs/client/utils";
 import useSWR from "swr";
 import { Latest, LatestFormValue, LatestResponse } from "@/types/index";
 import { useState } from "react";
 import Link from "@/node_modules/next/link";
+import { BarChartInCard } from "@/components/Chart";
+import { useIsMobile } from "@/libs/client/useIsMobile";
 
 export default function Home() {
+  const isMobile = useIsMobile();
   const [type, setType] = useState("desc");
   const { register, handleSubmit } = useForm<LatestFormValue>();
   const onChange = (value: LatestFormValue) => {
@@ -92,16 +95,32 @@ export default function Home() {
                   <div className="text-right text-[3vw] sm:text-sm">
                     {item.type}
                   </div>
-                  <div className="font-bold text-[4vw] sm:text-lg">
+                  <div className="font-bold text-[4vw] sm:text-lg sm:mb-[10px] mb-[2.5vw]">
                     {item.cust_name}
                   </div>
                   <div
-                    className={`text-[5.5vw] sm:text-2xl font-bold ${
+                    className={`text-[5vw] sm:text-2xl font-bold ${
                       type === "name" ? "text-white" : getTextColor(index)
                     }`}
                   >
-                    {item.daily_sum}
-                    <span className="text-[3vw] sm:text-sm"> ㎾h</span>
+                    <BarChartInCard
+                      seriesHourly={item.hourly}
+                      isMobile={isMobile}
+                    />
+                    <div className="sm:mt-[10px] mt-[2.5vw] flex flex-col items-center">
+                      <div>
+                        <span>{formatNumberWithPoint(item.daily_sum)}</span>
+                        <span className="text-[3vw] sm:text-sm"> ㎾h</span>
+                      </div>
+                      <div>
+                        <span>
+                          {(
+                            Number(item.daily_sum) / item.total_floor_area
+                          ).toLocaleString("ko-kr")}
+                        </span>
+                        <span className="text-[3vw] sm:text-sm"> ㎾h/㎡</span>
+                      </div>
+                    </div>
                   </div>
                 </Link>
               </li>
