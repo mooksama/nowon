@@ -25,7 +25,7 @@ export async function GET(req: NextRequest) {
       t.cust_name,
       t.lastYear,
       t.thisYear,
-      (t.lastYear - t.thisYear) AS diff
+      (t.thisYear - t.lastYear) AS diff
     FROM (
       SELECT
         p.cust_no,

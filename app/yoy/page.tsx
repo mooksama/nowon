@@ -117,7 +117,7 @@ export default function Yoy() {
                       {...register("type")}
                       className="pl-[2.5vw] pr-[8.75vw] py-[2vw] text-[3vw] sm:pl-[15px] sm:pr-[35px] sm:py-[10px] border-[1px] border-[#e5e5e5] text-[#3e3e3e] sm:text-[14px] outline outline-transparent appearance-none"
                     >
-                      <option value="desc">절감량순</option>
+                      <option value="desc">증감량순</option>
                       <option value="name">이름순</option>
                     </select>
                     <svg
@@ -197,7 +197,9 @@ export default function Yoy() {
                         전년대비
                       </div>
                       <div className="text-[5vw] sm:text-[24px] font-bold">
-                        {formatNumber(item.diff)}
+                        {Number(item.diff) > 0
+                          ? `+${formatNumber(item.diff)}`
+                          : formatNumber(item.diff)}
                         <span className="text-[3vw] sm:text-[14px]"> ㎾h</span>
                       </div>
                     </div>

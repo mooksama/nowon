@@ -18,6 +18,8 @@ interface Latest {
   cust_name: string;
   type: string;
   total_floor_area: number;
+  latitude: number;
+  longitude: number;
   daily_sum: string;
   hourly: number[];
 }

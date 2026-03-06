@@ -8,6 +8,7 @@ import { useState } from "react";
 import Link from "@/node_modules/next/link";
 import { BarChartInCard } from "@/components/Chart";
 import { useIsMobile } from "@/libs/client/useIsMobile";
+import { KakaoMap } from "@/components/KakaoMap";
 
 export default function Home() {
   const isMobile = useIsMobile();
@@ -39,18 +40,30 @@ export default function Home() {
           노원구 에너지 모니터링 시스템
         </p>
       </section>
+
       <div className="flex sm:gap-[48px] my-[4.5vw] sm:px-[96px] sm:my-[30px] sm:min-w-[1536px] justify-center min-h-[100vh]">
         <section className="flex-none w-[100vw] sm:w-[45vw] sm:min-w-[622px] h-auto min-h-full">
           <h2 className="text-[4.5vw] sm:text-[24px] font-bold text-[#3e3e3e] m-auto text-center">
             전기소비 현황
           </h2>
-          <h3 className="text-[3.25vw] sm:text-[14px] text-[#3e3e3e] m-auto text-center">
+          <h3 className="text-[3.25vw] sm:text-[14px] text-[#3e3e3e] m-auto text-center mb-[3vw] sm:mb-[30px]">
             {isLoading || !data?.date
               ? "　"
               : `${new Date(data.date).toLocaleDateString("ko-KR")} 노원구 ${
                   data?.count
                 }개 시설`}
           </h3>
+          <KakaoMap
+            data={data}
+            pinType="latest"
+            init={{
+              height: "200px",
+              pinWidth: 20,
+              level: 6,
+              latitude: 37.63145,
+              longitude: 127.0616,
+            }}
+          />
           <div className="flex gap-[10px] justify-end sm:mt-[30px] px-[5vw] sm:px-[0] sm:mb-0 mt-[4vw] mb-[4vw]">
             <form onChange={handleSubmit(onChange)}>
               <fieldset disabled={isLoading ? true : false}>

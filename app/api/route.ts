@@ -35,6 +35,8 @@ export async function GET(request: NextRequest) {
       c.cust_name,
       c.type,
       c.total_floor_area,
+      c.latitude,
+      c.longitude,
       (
         IFNULL(p.h00_15,0) + IFNULL(p.h00_30,0) + IFNULL(p.h00_45,0) + IFNULL(p.h01_00,0) +
         IFNULL(p.h01_15,0) + IFNULL(p.h01_30,0) + IFNULL(p.h01_45,0) +
