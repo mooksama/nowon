@@ -491,14 +491,17 @@ export default function Place() {
                   대지면적
                 </th>
                 <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] w-[35%] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
-                  {formatNumberWithPoint(data?.target.targeting.site_area)}㎡
+                  {formatNumberWithPoint(
+                    Number(data?.target.targeting.site_area)
+                  )}
+                  ㎡
                 </td>
                 <th className="p-[2vw] pt-[2.5vw] sm:p-[8px] sm:pt-[10px] w-[15%] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
                   연면적
                 </th>
                 <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] w-[35%] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
                   {formatNumberWithPoint(
-                    data?.target.targeting.total_floor_area
+                    Number(data?.target.targeting.total_floor_area)
                   )}
                   ㎡
                 </td>
@@ -508,7 +511,9 @@ export default function Place() {
                   건축면적
                 </th>
                 <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] w-[35%] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
-                  {formatNumberWithPoint(data?.target.targeting.building_area)}
+                  {formatNumberWithPoint(
+                    Number(data?.target.targeting.building_area)
+                  )}
                   ㎡
                 </td>
                 <th className="p-[2vw] pt-[2.5vw] sm:p-[8px] sm:pt-[10px] w-[15%] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-center text-[#5e5e5e] bg-[#fafafa]">
@@ -516,7 +521,7 @@ export default function Place() {
                 </th>
                 <td className="p-[2vw] pl-[3.75vw] pt-[2.5vw] text-[3.75vw] sm:p-[8px] w-[35%] sm:pl-[15px] sm:pt-[10px] sm:text-[16px] border-l-[1px] border-b-[1px] border-[#d8d8d8] text-left text-[#3e3e3e]">
                   {formatNumberWithPoint(
-                    data?.target.targeting.floor_area_ratio
+                    Number(data?.target.targeting.floor_area_ratio)
                   )}
                   ㎡
                 </td>
@@ -553,26 +558,18 @@ export default function Place() {
           </table>
         </article>
         <ChartArticle
-          title="전력소비 현황"
+          title={`${new Date().getMonth() + 1}월 일간 전력소비량 비교`}
           auxInfo="단위 : ㎾h"
           isMultiChart={false}
         >
           <BarChart__Daily
-            seriesDaily={
-              data?.target?.targeting?.power_data?.[0]
-                ? Object.entries(data.target.targeting.power_data[0])
-                    .filter(([key]) => key.startsWith("h"))
-                    .map(([, value]) => (value == null ? 0 : Number(value)))
-                : []
+            seriesLastYear={
+              data?.target?.yoyDaily.map((v) => Number(v.lastYear)) ?? []
             }
-            date={
-              data?.target?.targeting?.power_data?.[0]
-                ? Object.entries(data.target.targeting.power_data[0])
-                    .filter(([key]) => key.startsWith("d"))
-                    .map(([, value]) => value.slice(0, 10))
-                    .join(", ")
-                : ""
+            seriesThisYear={
+              data?.target?.yoyDaily.map((v) => Number(v.thisYear)) ?? []
             }
+            days={data?.target?.yoyDaily.map((v) => v.day) ?? []}
             isMobile={isMobile}
           />
         </ChartArticle>
@@ -583,10 +580,10 @@ export default function Place() {
         >
           <BarChart__Monthly
             seriesLastYear={
-              data?.target.yoy.map((d) => Number(d.lastYear)) ?? []
+              data?.target.yoyMonthly.map((d) => Number(d.lastYear)) ?? []
             }
             seriesThisYear={
-              data?.target.yoy.map((d) => Number(d.thisYear)) ?? []
+              data?.target.yoyMonthly.map((d) => Number(d.thisYear)) ?? []
             }
             isMobile={isMobile}
           />

@@ -91,7 +91,8 @@ interface PlaceResponse {
   list: PlaceSearched[];
   target: {
     targeting: Place;
-    yoy: [
+    yoyDaily: [{ day: number; lastYear: string; thisYear: string }];
+    yoyMonthly: [
       {
         month: number;
         lastYear: string;
@@ -101,9 +102,14 @@ interface PlaceResponse {
   };
 }
 
+interface BarChartInCardProps {
+  seriesHourly: number[];
+  isMobile: boolean;
+}
 interface BarChart__DailyProps {
-  seriesDaily: number[];
-  date: string;
+  seriesLastYear: number[];
+  seriesThisYear: number[];
+  days: number[];
   isMobile: boolean;
 }
 

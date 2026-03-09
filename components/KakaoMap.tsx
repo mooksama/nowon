@@ -207,10 +207,10 @@ export function KakaoMap({ data, pinType, init, targetId }: any) {
         return;
       }
       const targetLatitude = data?.latest.filter(
-        (item: latest) => item.id == targetId
+        (item: Latest) => item.cust_no == targetId
       )[0].latitude;
       const targetLongitude = data?.latest.filter(
-        (item: latest) => item.id == targetId
+        (item: Latest) => item.cust_no == targetId
       )[0].longitude;
       kakaoMap.setCenter(
         new window.kakao.maps.LatLng(targetLatitude, targetLongitude)

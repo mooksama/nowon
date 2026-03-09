@@ -1,12 +1,19 @@
 "use client"; // if you use app dir, don't forget this line
 
 import { data } from "@/node_modules/autoprefixer/lib/autoprefixer";
-import { BarChart__DailyProps, BarChart__MonthlyProps } from "@/types/index";
+import {
+  BarChartInCardProps,
+  BarChart__DailyProps,
+  BarChart__MonthlyProps,
+} from "@/types/index";
 import dynamic from "next/dynamic";
 
 const ApexChart = dynamic(() => import("react-apexcharts"), { ssr: false });
 
-export function BarChartInCard({ seriesHourly, isMobile }) {
+export function BarChartInCard({
+  seriesHourly,
+  isMobile,
+}: BarChartInCardProps) {
   let categories = [];
   for (let i = 0; i < 24; i++) {
     const hour = String(i).padStart(2, "0");
@@ -14,7 +21,7 @@ export function BarChartInCard({ seriesHourly, isMobile }) {
     categories.push(`${hour}:00~${nextHour}:00`);
   }
 
-  const data = JSON.parse(seriesHourly);
+  const data = JSON.parse(String(seriesHourly));
   const max = Math.max(...data);
 
   const option = {
@@ -118,16 +125,11 @@ export function BarChartInCard({ seriesHourly, isMobile }) {
 }
 
 export function BarChart__Daily({
-  seriesDaily,
-  date,
+  seriesLastYear,
+  seriesThisYear,
+  days,
   isMobile,
 }: BarChart__DailyProps) {
-  const categories = Array.from({ length: 96 }, (_, i) => {
-    const hour = String(Math.floor(i / 4)).padStart(2, "0");
-    const minute = String((i % 4) * 15).padStart(2, "0");
-    return `${date} ${hour}:${minute}`;
-  });
-
   const option = {
     chart: {
       fontFamily: "__Inter_e66fe9",
@@ -139,14 +141,14 @@ export function BarChart__Daily({
         enabled: isMobile ? false : true,
       },
     },
-    colors: ["#3D62AD"],
+    colors: ["#cbd5e9", "#3D62AD"],
     responsive: [
       {
         breakpoint: 480,
         options: {
           legend: {
             position: "bottom",
-            offsetX: -10,
+            offsetX: 0,
             offsetY: 0,
           },
         },
@@ -171,20 +173,11 @@ export function BarChart__Daily({
       },
     },
     xaxis: {
-      categories,
-      labels: {
-        formatter: function (value: string) {
-          return value.slice(10);
-        },
-        rotate: 0,
-        hideOverlappingLabels: true,
-        showDuplicates: false,
-      },
-      tickAmount: 5, // 한 시간 단위로만 보이게
+      categories: days,
     },
     yaxis: {
+      show: isMobile ? false : true,
       labels: {
-        show: isMobile ? false : true,
         formatter: function (val: number) {
           return Math.round(val).toLocaleString("ko-kr");
         },
@@ -203,23 +196,27 @@ export function BarChart__Daily({
       shared: true,
       intersect: false,
       x: {
-        formatter: (val: string | number) => `${val}`,
+        formatter: (data: number) => `${data}일`,
       },
       y: {
-        formatter: (data: number) => data.toLocaleString("ko-kr"),
-        title: {
-          formatter: () => "",
-        },
+        formatter: (data: number) =>
+          `${Math.round(data).toLocaleString("ko-kr")}㎾h`,
       },
     },
   };
 
   const series = [
     {
-      data: seriesDaily,
+      name: "작년",
+      data: seriesLastYear,
+    },
+    {
+      name: "올해",
+      data: seriesThisYear,
     },
   ];
 
+  if (!days) return null;
   return (
     <>
       <ApexChart type="bar" options={option} series={series} height="350px" />
@@ -291,8 +288,8 @@ export function BarChart__Monthly({
       ],
     },
     yaxis: {
+      show: isMobile ? false : true,
       labels: {
-        show: isMobile ? false : true,
         formatter: function (val: number) {
           return Math.round(val).toLocaleString("ko-kr");
         },
@@ -311,7 +308,8 @@ export function BarChart__Monthly({
       shared: true,
       intersect: false,
       y: {
-        formatter: (data: number) => Math.round(data).toLocaleString("ko-kr"),
+        formatter: (data: number) =>
+          `${Math.round(data).toLocaleString("ko-kr")}㎾h`,
       },
     },
   };
