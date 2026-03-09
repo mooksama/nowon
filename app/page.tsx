@@ -122,10 +122,12 @@ export default function Home() {
                     />
                     <div className="sm:mt-[10px] mt-[2.5vw] flex flex-col items-center">
                       <div>
+                        <span className="text-[3vw] sm:text-sm">소비량 </span>
                         <span>{formatNumberWithPoint(item.daily_sum)}</span>
                         <span className="text-[3vw] sm:text-sm"> ㎾h</span>
                       </div>
                       <div>
+                        <span className="text-[3vw] sm:text-sm">단위면적 </span>
                         <span>
                           {(
                             Number(item.daily_sum) / item.total_floor_area
