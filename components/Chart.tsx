@@ -97,6 +97,12 @@ export function BarChartInCard({
       opacity: 1,
     },
     tooltip: {
+      fixed: {
+        enabled: isMobile ? true : false,
+        position: "top",
+        offsetX: 0,
+        offsetY: -80,
+      },
       theme: "dark",
       shared: true,
       intersect: false,
