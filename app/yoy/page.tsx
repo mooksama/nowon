@@ -77,7 +77,7 @@ export default function Yoy() {
                   <div className="relative">
                     <select
                       {...register("month")}
-                      className="pl-[2.5vw] pr-[8.75vw] py-[2vw] text-[3vw] sm:pl-[15px] sm:pr-[35px] sm:py-[10px] border-[1px] border-[#e5e5e5] text-[#3e3e3e] sm:text-[14px] outline outline-transparent appearance-none"
+                      className="cursor-pointer pl-[2.5vw] pr-[8.75vw] py-[2vw] text-[3vw] sm:pl-[15px] sm:pr-[35px] sm:py-[10px] border-[1px] border-[#e5e5e5] text-[#3e3e3e] sm:text-[14px] outline outline-transparent appearance-none"
                     >
                       <option value={1}>1월</option>
                       <option value={2}>2월</option>
@@ -115,7 +115,7 @@ export default function Yoy() {
                   <div className="relative">
                     <select
                       {...register("type")}
-                      className="pl-[2.5vw] pr-[8.75vw] py-[2vw] text-[3vw] sm:pl-[15px] sm:pr-[35px] sm:py-[10px] border-[1px] border-[#e5e5e5] text-[#3e3e3e] sm:text-[14px] outline outline-transparent appearance-none"
+                      className="cursor-pointer pl-[2.5vw] pr-[8.75vw] py-[2vw] text-[3vw] sm:pl-[15px] sm:pr-[35px] sm:py-[10px] border-[1px] border-[#e5e5e5] text-[#3e3e3e] sm:text-[14px] outline outline-transparent appearance-none"
                     >
                       <option value="desc">증감량순</option>
                       <option value="name">이름순</option>

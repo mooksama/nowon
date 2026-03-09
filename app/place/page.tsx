@@ -258,17 +258,17 @@ export default function Place() {
             <div className="flex flex-col justify-center items-center text-center gap-[3px] text-[#3e3e3e]">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                fill="none"
+                width="24"
+                height="24"
                 viewBox="0 0 24 24"
-                strokeWidth="1.5"
+                fill="none"
                 stroke="currentColor"
-                className="w-[25px]"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="lucide lucide-zap-icon lucide-zap"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"
-                />
+                <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />
               </svg>
               <span className="text-[3.5vw] sm:text-[14px]">계약전력</span>
               <span className="text-[3.5vw] sm:text-[14px] text-[#3D62AD] font-bold">
@@ -281,17 +281,17 @@ export default function Place() {
             <div className="flex flex-col justify-center items-center text-center gap-[3px] text-[#3e3e3e]">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                fill="none"
+                width="24"
+                height="24"
                 viewBox="0 0 24 24"
-                strokeWidth="1.5"
+                fill="none"
                 stroke="currentColor"
-                className="w-[25px]"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="lucide lucide-navigation2-icon lucide-navigation-2"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"
-                />
+                <polygon points="12 2 19 21 12 17 5 21 12 2" />
               </svg>
               <span className="text-[3.5vw] sm:text-[14px]">최대수요</span>
               <span className="text-[3.5vw] sm:text-[14px] text-[#3D62AD] font-bold">
@@ -304,17 +304,23 @@ export default function Place() {
             <div className="flex flex-col justify-center items-center text-center gap-[3px] text-[#3e3e3e]">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                fill="none"
+                width="24"
+                height="24"
                 viewBox="0 0 24 24"
-                strokeWidth="1.5"
+                fill="none"
                 stroke="currentColor"
-                className="w-[25px]"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="lucide lucide-solar-panel-icon lucide-solar-panel"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"
-                />
+                <path d="M11 2h2" />
+                <path d="m14.28 14-4.56 8" />
+                <path d="m21 22-1.558-4H4.558" />
+                <path d="M3 10v2" />
+                <path d="M6.245 15.04A2 2 0 0 1 8 14h12a1 1 0 0 1 .864 1.505l-3.11 5.457A2 2 0 0 1 16 22H4a1 1 0 0 1-.863-1.506z" />
+                <path d="M7 2a4 4 0 0 1-4 4" />
+                <path d="m8.66 7.66 1.41 1.41" />
               </svg>
 
               <span className="text-[3.5vw] sm:text-[14px]">태양광</span>
@@ -328,17 +334,25 @@ export default function Place() {
             <div className="flex flex-col justify-center items-center text-center gap-[3px] text-[#3e3e3e]">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                fill="none"
+                width="24"
+                height="24"
                 viewBox="0 0 24 24"
-                strokeWidth="1.5"
+                fill="none"
                 stroke="currentColor"
-                className="w-[25px]"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="lucide lucide-sun-icon lucide-sun"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"
-                />
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2" />
+                <path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" />
+                <path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" />
+                <path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" />
+                <path d="m19.07 4.93-1.41 1.41" />
               </svg>
 
               <span className="text-[3.5vw] sm:text-[14px]">여름최고</span>
@@ -353,17 +367,28 @@ export default function Place() {
             <div className="flex flex-col justify-center items-center text-center gap-[3px] text-[#3e3e3e]">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                fill="none"
+                width="24"
+                height="24"
                 viewBox="0 0 24 24"
-                strokeWidth="1.5"
+                fill="none"
                 stroke="currentColor"
-                className="w-[25px]"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="lucide lucide-snowflake-icon lucide-snowflake"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"
-                />
+                <path d="m10 20-1.25-2.5L6 18" />
+                <path d="M10 4 8.75 6.5 6 6" />
+                <path d="m14 20 1.25-2.5L18 18" />
+                <path d="m14 4 1.25 2.5L18 6" />
+                <path d="m17 21-3-6h-4" />
+                <path d="m17 3-3 6 1.5 3" />
+                <path d="M2 12h6.5L10 9" />
+                <path d="m20 10-1.5 2 1.5 2" />
+                <path d="M22 12h-6.5L14 15" />
+                <path d="m4 10 1.5 2L4 14" />
+                <path d="m7 21 3-6-1.5-3" />
+                <path d="m7 3 3 6h4" />
               </svg>
 
               <span className="text-[3.5vw] sm:text-[14px]">겨울최고</span>
@@ -378,17 +403,21 @@ export default function Place() {
             <div className="flex flex-col justify-center items-center text-center gap-[3px] text-[#3e3e3e]">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                fill="none"
+                width="24"
+                height="24"
                 viewBox="0 0 24 24"
-                strokeWidth="1.5"
+                fill="none"
                 stroke="currentColor"
-                className="w-[25px]"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="lucide lucide-calendar1-icon lucide-calendar-1"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"
-                />
+                <path d="M11 14h1v4" />
+                <path d="M16 2v4" />
+                <path d="M3 10h18" />
+                <path d="M8 2v4" />
+                <rect x="3" y="4" width="18" height="18" rx="2" />
               </svg>
 
               <span className="text-[3.5vw] sm:text-[14px]">월평균요금</span>
@@ -402,17 +431,19 @@ export default function Place() {
             <div className="flex flex-col justify-center items-center text-center gap-[3px] text-[#3e3e3e]">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                fill="none"
+                width="24"
+                height="24"
                 viewBox="0 0 24 24"
-                strokeWidth="1.5"
+                fill="none"
                 stroke="currentColor"
-                className="w-[25px]"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="lucide lucide-goal-icon lucide-goal"
               >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0Z"
-                />
+                <path d="M12 13V2l8 4-8 4" />
+                <path d="M20.561 10.222a9 9 0 1 1-12.55-5.29" />
+                <path d="M8.002 9.997a5 5 0 1 0 8.9 2.02" />
               </svg>
 
               <span className="text-[3.5vw] sm:text-[14px]">연절감목표</span>

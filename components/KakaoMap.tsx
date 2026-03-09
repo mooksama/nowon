@@ -3,7 +3,7 @@
 import { Latest } from "@/types/index";
 import { useEffect, useState } from "react";
 
-export function KakaoMap({ data, pinType, init }: any) {
+export function KakaoMap({ data, pinType, init, targetId }: any) {
   const [kakaoMap, setKakaoMap] = useState<any>(null);
   const [zoomStart, setZoomStart] = useState(false);
   const [pinRefresh, setPinRefresh] = useState(false);
@@ -109,7 +109,7 @@ export function KakaoMap({ data, pinType, init }: any) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [zoomStart]);
 
-  /* useEffect(() => {
+  useEffect(() => {
     if (pinType == "latest") {
       if (kakaoMap == null) {
         return;
@@ -120,7 +120,7 @@ export function KakaoMap({ data, pinType, init }: any) {
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [targetId]); */
+  }, [targetId]);
 
   useEffect(() => {
     if (pinType == "latest") {
@@ -201,7 +201,7 @@ export function KakaoMap({ data, pinType, init }: any) {
     }
   }, [data, kakaoMap, pinWidth, pinRefresh, pinType]);
 
-  /* useEffect(() => {
+  useEffect(() => {
     if (pinType == "latest") {
       if (kakaoMap == null) {
         return;
@@ -218,7 +218,7 @@ export function KakaoMap({ data, pinType, init }: any) {
       kakaoMap.setLevel(4, { animate: true });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [targetId]); */
+  }, [targetId]);
 
   useEffect(() => {
     const kakaoMapScript = document.createElement("script");
