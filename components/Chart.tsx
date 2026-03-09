@@ -199,6 +199,12 @@ export function BarChart__Daily({
       opacity: 1,
     },
     tooltip: {
+      fixed: {
+        enabled: isMobile ? true : false,
+        position: "top",
+        offsetX: 0,
+        offsetY: -80,
+      },
       shared: true,
       intersect: false,
       x: {
@@ -311,6 +317,12 @@ export function BarChart__Monthly({
       opacity: 1,
     },
     tooltip: {
+      fixed: {
+        enabled: isMobile ? true : false,
+        position: "top",
+        offsetX: 0,
+        offsetY: -80,
+      },
       shared: true,
       intersect: false,
       y: {
