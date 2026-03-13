@@ -4,6 +4,7 @@ import { data } from "@/node_modules/autoprefixer/lib/autoprefixer";
 import {
   BarChartInCardProps,
   BarChart__DailyProps,
+  BarChart__DayProps,
   BarChart__MonthlyProps,
 } from "@/types/index";
 import dynamic from "next/dynamic";
@@ -130,6 +131,122 @@ export function BarChartInCard({
   );
 }
 
+export function BarChart__Day({
+  seriesDaily,
+  date,
+  isMobile,
+}: BarChart__DayProps) {
+  const categories = Array.from({ length: 96 }, (_, i) => {
+    const hour = String(Math.floor(i / 4)).padStart(2, "0");
+    const minute = String((i % 4) * 15).padStart(2, "0");
+    return `${date} ${hour}:${minute}`;
+  });
+
+  const option = {
+    chart: {
+      fontFamily: "__Inter_e66fe9",
+      stacked: false,
+      toolbar: {
+        show: isMobile ? false : true,
+      },
+      zoom: {
+        enabled: isMobile ? false : true,
+      },
+    },
+    colors: ["#3D62AD"],
+    responsive: [
+      {
+        breakpoint: 480,
+        options: {
+          legend: {
+            position: "bottom",
+            offsetX: -10,
+            offsetY: 0,
+          },
+        },
+      },
+    ],
+    dataLabels: {
+      enabled: false,
+    },
+    plotOptions: {
+      bar: {
+        horizontal: false,
+        borderRadius: isMobile ? 1 : 2,
+        dataLabels: {
+          total: {
+            enabled: true,
+            style: {
+              fontSize: "13px",
+              fontWeight: 900,
+            },
+          },
+        },
+      },
+    },
+    xaxis: {
+      categories,
+      labels: {
+        formatter: function (value: string) {
+          return value.slice(10);
+        },
+        rotate: 0,
+        hideOverlappingLabels: true,
+        showDuplicates: false,
+      },
+      tickAmount: 5, // 한 시간 단위로만 보이게
+    },
+    yaxis: {
+      labels: {
+        show: isMobile ? false : true,
+        formatter: function (val: number) {
+          return Math.round(val).toLocaleString("ko-kr");
+        },
+      },
+    },
+    legend: {
+      itemMargin: {
+        horizontal: 10,
+        vertical: 10,
+      },
+    },
+    fill: {
+      opacity: 1,
+    },
+    tooltip: {
+      fixed: {
+        enabled: isMobile ? true : false,
+        position: "top",
+        offsetX: 0,
+        offsetY: -80,
+      },
+      shared: true,
+      intersect: false,
+      x: {
+        formatter: (val: string | number) => `${val}`,
+      },
+      y: {
+        formatter: (data: number) => `${data.toLocaleString("ko-kr")}㎾h`,
+        title: {
+          formatter: () => "",
+        },
+      },
+    },
+  };
+
+  const series = [
+    {
+      data: seriesDaily,
+    },
+  ];
+
+  return (
+    <>
+      <ApexChart type="bar" options={option} series={series} height="350px" />
+    </>
+  );
+}
+
 export function BarChart__Daily({
   seriesLastYear,
   seriesThisYear,
@@ -166,7 +283,7 @@ export function BarChart__Daily({
     plotOptions: {
       bar: {
         horizontal: false,
-        borderRadius: isMobile ? 1 : 3,
+        borderRadius: isMobile ? 1 : 2,
         dataLabels: {
           total: {
             enabled: true,

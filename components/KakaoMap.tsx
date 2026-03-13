@@ -141,51 +141,53 @@ export function KakaoMap({ data, pinType, init, targetId }: any) {
         data.data.map((latest: Latest) => {
           const pin = new window.kakao.maps.CustomOverlay({
             content: `
-                  <div
-                    style="position: relative;"
-                    onmouseenter="
-                      this.children[1].style.display = 'block';
-                      this.parentElement.style.zIndex = 4;
-                    "
-                    onmouseleave="
-                      this.children[1].style.display = 'none';
-                      this.parentElement.style.zIndex = 3;
-                    "
-                  >
-                    <div style="
-                      position: relative;
-                      left: -50%;
-                      transform: translateX(50%);
-                      top: 50%;
-                      width: ${Math.round(pinWidth)}px;
-                      height: ${Math.round(pinWidth)}px;
-                      border-radius: ${Math.round(pinWidth / 2)}px;
-                      background-color: #3D62AD99;
-                      border: solid ${Math.round(pinWidth / 10)}px #ffffff;
-                      box-shadow: ${
-                        pinWidth < 8
-                          ? `1px 1px 2px 1px #00000010;`
-                          : `1px 1px 3px 2px #00000020;`
-                      }
-                      transform-origin: 100% 50%;
-                      animation: pinIntro 0.25s cubic-bezier(0, 0.17, 0.28, 1);
-                    "></div>
-                    <div style="
-                      position: absolute;
-                      display: none;
-                      background-color: #33333399;
-                      color: #ffffff;
-                      font-size: 14px;
-                      padding: 10px;
-                      border-radius: 5px;
-                      left: 50%;
-                      bottom: ${Math.round(pinWidth + 10)}px;
-                      transform: translateX(-50%);
-                    ">
-                      ${latest.cust_name}
-                      <br/>
+                  <a href="/place?target=${latest.cust_no}">
+                    <div
+                      style="position: relative;"
+                      onmouseenter="
+                        this.children[1].style.display = 'block';
+                        this.parentElement.style.zIndex = 4;
+                      "
+                      onmouseleave="
+                        this.children[1].style.display = 'none';
+                        this.parentElement.style.zIndex = 3;
+                      "
+                    >
+                      <div style="
+                        position: relative;
+                        left: -50%;
+                        transform: translateX(50%);
+                        top: 50%;
+                        width: ${Math.round(pinWidth)}px;
+                        height: ${Math.round(pinWidth)}px;
+                        border-radius: ${Math.round(pinWidth / 2)}px;
+                        background-color: #3D62AD99;
+                        border: solid ${Math.round(pinWidth / 10)}px #ffffff;
+                        box-shadow: ${
+                          pinWidth < 8
+                            ? `1px 1px 2px 1px #00000010;`
+                            : `1px 1px 3px 2px #00000020;`
+                        }
+                        transform-origin: 100% 50%;
+                        animation: pinIntro 0.25s cubic-bezier(0, 0.17, 0.28, 1);
+                      "></div>
+                      <div style="
+                        position: absolute;
+                        display: none;
+                        background-color: #33333399;
+                        color: #ffffff;
+                        font-size: 14px;
+                        padding: 10px;
+                        border-radius: 5px;
+                        left: 50%;
+                        bottom: ${Math.round(pinWidth + 10)}px;
+                        transform: translateX(-50%);
+                      ">
+                        ${latest.cust_name}
+                        <br/>
+                      </div>
                     </div>
-                  </div>
+                  </a>
                 `,
             position: new window.kakao.maps.LatLng(
               latest.latitude,

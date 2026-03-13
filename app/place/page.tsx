@@ -1,6 +1,10 @@
 "use client";
 
-import { BarChart__Daily, BarChart__Monthly } from "@/components/Chart";
+import {
+  BarChart__Daily,
+  BarChart__Day,
+  BarChart__Monthly,
+} from "@/components/Chart";
 import ChartArticle from "@/components/ChartArticle";
 import { KakaoMap } from "@/components/KakaoMap";
 import { useIsMobile } from "@/libs/client/useIsMobile";
@@ -557,6 +561,30 @@ export default function Place() {
             </tbody>
           </table>
         </article>
+        <ChartArticle
+          title="하루 전력소비량 비교"
+          auxInfo="단위 : ㎾h"
+          isMultiChart={false}
+        >
+          <BarChart__Day
+            seriesDaily={
+              data?.target?.targeting?.power_data?.[0]
+                ? Object.entries(data.target.targeting.power_data[0])
+                    .filter(([key]) => key.startsWith("h"))
+                    .map(([, value]) => (value == null ? 0 : Number(value)))
+                : []
+            }
+            date={
+              data?.target?.targeting?.power_data?.[0]
+                ? Object.entries(data.target.targeting.power_data[0])
+                    .filter(([key]) => key.startsWith("d"))
+                    .map(([, value]) => value.slice(0, 10))
+                    .join(", ")
+                : ""
+            }
+            isMobile={isMobile}
+          />
+        </ChartArticle>
         <ChartArticle
           title={`${new Date().getMonth() + 1}월 일간 전력소비량 비교`}
           auxInfo="단위 : ㎾h"

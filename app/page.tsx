@@ -3,7 +3,12 @@
 import { useForm } from "react-hook-form";
 import { fetcher, formatNumberWithPoint } from "@/libs/client/utils";
 import useSWR from "swr";
-import { Latest, LatestFormValue, LatestResponse } from "@/types/index";
+import {
+  Latest,
+  LatestFormValue,
+  LatestResponse,
+  PlaceType,
+} from "@/types/index";
 import { useState } from "react";
 import Link from "@/node_modules/next/link";
 import { BarChartInCard } from "@/components/Chart";
@@ -27,6 +32,151 @@ export default function Home() {
     `/api?type=${type}`,
     fetcher
   );
+
+  const icons = {
+    체육: (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width={isMobile ? "3vw" : "16"}
+        height={isMobile ? "3vw" : "16"}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="lucide lucide-volleyball-icon lucide-volleyball"
+      >
+        <path d="M11.1 7.1a16.55 16.55 0 0 1 10.9 4" />
+        <path d="M12 12a12.6 12.6 0 0 1-8.7 5" />
+        <path d="M16.8 13.6a16.55 16.55 0 0 1-9 7.5" />
+        <path d="M20.7 17a12.8 12.8 0 0 0-8.7-5 13.3 13.3 0 0 1 0-10" />
+        <path d="M6.3 3.8a16.55 16.55 0 0 0 1.9 11.5" />
+        <circle cx="12" cy="12" r="10" />
+      </svg>
+    ),
+
+    문화집회: (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width={isMobile ? "3vw" : "16"}
+        height={isMobile ? "3vw" : "16"}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="lucide lucide-circle-pile-icon lucide-circle-pile"
+      >
+        <circle cx="12" cy="19" r="2" />
+        <circle cx="12" cy="5" r="2" />
+        <circle cx="16" cy="12" r="2" />
+        <circle cx="20" cy="19" r="2" />
+        <circle cx="4" cy="19" r="2" />
+        <circle cx="8" cy="12" r="2" />
+      </svg>
+    ),
+
+    주민센터: (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width={isMobile ? "3vw" : "16"}
+        height={isMobile ? "3vw" : "16"}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="lucide lucide-landmark-icon lucide-landmark"
+      >
+        <path d="M10 18v-7" />
+        <path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z" />
+        <path d="M14 18v-7" />
+        <path d="M18 18v-7" />
+        <path d="M3 22h18" />
+        <path d="M6 18v-7" />
+      </svg>
+    ),
+
+    보건소: (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width={isMobile ? "3vw" : "16"}
+        height={isMobile ? "3vw" : "16"}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="lucide lucide-cross-icon lucide-cross"
+      >
+        <path d="M4 9a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h4a1 1 0 0 1 1 1v4a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-4a1 1 0 0 1 1-1h4a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-4a1 1 0 0 1-1-1V4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4a1 1 0 0 1-1 1z" />
+      </svg>
+    ),
+
+    커뮤니티: (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width={isMobile ? "3vw" : "16"}
+        height={isMobile ? "3vw" : "16"}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="lucide lucide-users-round-icon lucide-users-round"
+      >
+        <path d="M18 21a8 8 0 0 0-16 0" />
+        <circle cx="10" cy="8" r="5" />
+        <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" />
+      </svg>
+    ),
+
+    노유자: (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width={isMobile ? "3vw" : "16"}
+        height={isMobile ? "3vw" : "16"}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="lucide lucide-baby-icon lucide-baby"
+      >
+        <path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5" />
+        <path d="M15 12h.01" />
+        <path d="M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1" />
+        <path d="M9 12h.01" />
+      </svg>
+    ),
+
+    카페: (
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width={isMobile ? "3vw" : "16"}
+        height={isMobile ? "3vw" : "16"}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="lucide lucide-coffee-icon lucide-coffee"
+      >
+        <path d="M10 2v2" />
+        <path d="M14 2v2" />
+        <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" />
+        <path d="M6 2v2" />
+      </svg>
+    ),
+  };
+
   return (
     <main className="bg-white">
       <section
@@ -57,7 +207,7 @@ export default function Home() {
             data={data}
             pinType="latest"
             init={{
-              height: "200px",
+              height: isMobile ? "200px" : "300px",
               pinWidth: 20,
               level: 6,
               latitude: 37.63145,
@@ -105,8 +255,9 @@ export default function Home() {
                 className="p-[3vw] sm:p-[15px] bg-[#3D62AD] rounded-lg text-white"
               >
                 <Link href={`/place?target=${item.cust_no}`}>
-                  <div className="text-right text-[3vw] sm:text-sm">
+                  <div className="text-right text-[3vw] sm:text-sm flex items-center justify-end sm:gap-[5px] gap-[0.75vw]">
                     {item.type}
+                    {icons[item.type as PlaceType]}
                   </div>
                   <div className="font-bold text-[4vw] sm:text-lg sm:mb-[10px] mb-[2.5vw]">
                     {item.cust_name}

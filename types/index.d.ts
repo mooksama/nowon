@@ -106,6 +106,13 @@ interface BarChartInCardProps {
   seriesHourly: number[];
   isMobile: boolean;
 }
+
+interface BarChart__DayProps {
+  seriesDaily: number[];
+  date: string;
+  isMobile: boolean;
+}
+
 interface BarChart__DailyProps {
   seriesLastYear: number[];
   seriesThisYear: number[];
@@ -125,3 +132,12 @@ interface ChartArticleProps {
   children: React.ReactNode;
   isMultiChart: boolean;
 }
+
+type PlaceType =
+  | "체육"
+  | "문화집회"
+  | "주민센터"
+  | "보건소"
+  | "커뮤니티"
+  | "노유자"
+  | "카페";
