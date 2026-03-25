@@ -3,12 +3,7 @@
 import { useForm } from "react-hook-form";
 import { fetcher, formatNumberWithPoint } from "@/libs/client/utils";
 import useSWR from "swr";
-import {
-  Latest,
-  LatestFormValue,
-  LatestResponse,
-  PlaceType,
-} from "@/types/index";
+import { Latest, LatestResponse, PlaceType } from "@/types/index";
 import { useState } from "react";
 import Link from "@/node_modules/next/link";
 import { BarChartInCard } from "@/components/Chart";
@@ -17,10 +12,12 @@ import { KakaoMap } from "@/components/KakaoMap";
 
 export default function Home() {
   const isMobile = useIsMobile();
-  const [type, setType] = useState("desc");
-  const { register, handleSubmit } = useForm<LatestFormValue>();
-  const onChange = (value: LatestFormValue) => {
+  const [type, setType] = useState("0");
+  const [order, setOrder] = useState("desc");
+  const { register, handleSubmit } = useForm();
+  const onChange = (value: any) => {
     setType(value.type);
+    setOrder(value.order);
   };
   const getTextColor = (index: number) =>
     index <= 2
@@ -29,7 +26,7 @@ export default function Home() {
       ? "text-[#FFC99A]"
       : "text-white";
   const { data, isLoading } = useSWR<LatestResponse>(
-    `/api?type=${type}`,
+    `/api?type=${type}&order=${order}`,
     fetcher
   );
 
@@ -217,32 +214,68 @@ export default function Home() {
           <div className="flex gap-[10px] justify-end sm:mt-[30px] px-[5vw] sm:px-[0] sm:mb-0 mt-[4vw] mb-[4vw]">
             <form onChange={handleSubmit(onChange)}>
               <fieldset disabled={isLoading ? true : false}>
-                <div className="flex">
-                  <div className="px-[2.5vw] py-[2vw] text-[3vw] sm:px-[15px] sm:py-[10px] border-[1px] border-[#e5e5e5] mr-[-1px] text-[#5e5e5e] sm:text-[14px] bg-[#fafafa]">
-                    정렬
+                <div className="flex gap-[2.5vw] sm:gap-[10px]">
+                  <div className="flex">
+                    <div className="px-[3vw] py-[2.5vw] text-[3.25vw] sm:px-[15px] sm:py-[10px] sm:text-[14px] border-[1px] border-[#e5e5e5] mr-[-1px] text-[#5e5e5e] bg-[#fafafa]">
+                      분류
+                    </div>
+                    <div className="relative">
+                      <select
+                        {...register("type")}
+                        className="pl-[3.5vw] pr-[8.75vw] py-[2.5vw] text-[3.5vw] sm:pl-[15px] sm:pr-[35px] sm:py-[10px] sm:text-[14px] border-[1px] border-[#e5e5e5] text-[#3e3e3e] outline outline-transparent appearance-none cursor-pointer bg-white"
+                      >
+                        <option value={"0"}>전체</option>
+                        <option value={"문화집회"}>문화집회</option>
+                        <option value={"주민센터"}>주민센터</option>
+                        <option value={"보건소"}>보건소</option>
+                        <option value={"커뮤니티"}>커뮤니티</option>
+                        <option value={"노유자"}>노유자</option>
+                        <option value={"카페"}>카페</option>
+                        <option value={"체육"}>체육</option>
+                      </select>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        strokeWidth="1.5"
+                        stroke="currentColor"
+                        className="w-[14px] h-[14px] absolute top-[15px] right-[15px] pointer-events-none"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M19.5 8.25l-7.5 7.5-7.5-7.5"
+                        />
+                      </svg>
+                    </div>
                   </div>
-                  <div className="relative">
-                    <select
-                      {...register("type")}
-                      className="cursor-pointer pl-[2.5vw] pr-[8.75vw] py-[2vw] text-[3vw] sm:pl-[15px] sm:pr-[35px] sm:py-[10px] border-[1px] border-[#e5e5e5] text-[#3e3e3e] sm:text-[14px] outline outline-transparent appearance-none"
-                    >
-                      <option value="desc">소비량순</option>
-                      <option value="name">이름순</option>
-                    </select>
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      strokeWidth="1.5"
-                      stroke="currentColor"
-                      className="w-[3.5vw] h-[3.5vw] top-[3vw] right-[3vw] sm:w-[14px] sm:h-[14px] absolute sm:top-[15px] sm:right-[15px]"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M19.5 8.25l-7.5 7.5-7.5-7.5"
-                      />
-                    </svg>
+                  <div className="flex">
+                    <div className="px-[2.5vw] py-[2vw] text-[3vw] sm:px-[15px] sm:py-[10px] border-[1px] border-[#e5e5e5] mr-[-1px] text-[#5e5e5e] sm:text-[14px] bg-[#fafafa]">
+                      정렬
+                    </div>
+                    <div className="relative">
+                      <select
+                        {...register("order")}
+                        className="cursor-pointer pl-[2.5vw] pr-[8.75vw] py-[2vw] text-[3vw] sm:pl-[15px] sm:pr-[35px] sm:py-[10px] border-[1px] border-[#e5e5e5] text-[#3e3e3e] sm:text-[14px] outline outline-transparent appearance-none"
+                      >
+                        <option value="desc">소비량순</option>
+                        <option value="name">이름순</option>
+                      </select>
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        strokeWidth="1.5"
+                        stroke="currentColor"
+                        className="w-[3.5vw] h-[3.5vw] top-[3vw] right-[3vw] sm:w-[14px] sm:h-[14px] absolute sm:top-[15px] sm:right-[15px]"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M19.5 8.25l-7.5 7.5-7.5-7.5"
+                        />
+                      </svg>
+                    </div>
                   </div>
                 </div>
               </fieldset>
@@ -264,7 +297,7 @@ export default function Home() {
                   </div>
                   <div
                     className={`text-[5vw] sm:text-2xl font-bold ${
-                      type === "name" ? "text-white" : getTextColor(index)
+                      order === "name" ? "text-white" : getTextColor(index)
                     }`}
                   >
                     <BarChartInCard

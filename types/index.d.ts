@@ -24,10 +24,6 @@ interface Latest {
   hourly: number[];
 }
 
-interface LatestFormValue {
-  type: string;
-}
-
 interface YoyResponse {
   date: string;
   count: number;
